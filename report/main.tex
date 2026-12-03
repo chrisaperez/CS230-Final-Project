@@ -151,13 +151,14 @@ where $x_i$ is the one-hot sequence of peak $i$ and $y_{ic}$ its label in cell
 type $c$. Its stopping epoch is chosen on the validation loss of the other 12
 outputs, so it never sees an HSC label. Its MPP output $f_{\mathrm{MPP}}$ is the
 \emph{zero-shot} HSC prediction. The \emph{linear probe} retrains only the
-parent's last layer. Method \emph{(d)} predicts $f_{\mathrm{MPP}}(x) + g(x)$, where
+parent's last layer. Method (d), the \emph{residual} model, predicts $f_{\mathrm{MPP}}(x) + g(x)$, where
 $g$ is a small CNN whose last layer starts at zero, so training starts from the
 parent's prediction; the parent's weights stay frozen (its batch-normalization
-statistics still update; Appendix~\ref{sec:controls}). Method \emph{(b)} fine-tunes all
+statistics still update; Appendix~\ref{sec:controls}). Method (b), \emph{fine-tuning}, updates all
 weights. The probe and (b) start from the MPP head. The \emph{scratch} CNN starts from
 random weights; the \emph{6-mer ridge} regresses on counts of all 6-letter
-words. In Setting D we also fit a \emph{recalibrated parent} $a+b\,z$
+words. The letters follow our milestone report, where (a) was scratch and (c)
+was dropped. In Setting D we also fit a \emph{recalibrated parent} $a+b\,z$
 ($z$ the zero-shot prediction) by least squares on the labelled peaks the
 adapted models see (``label-matched'').
 
@@ -245,7 +246,7 @@ the representations: in Setting A, early stopping usually kept the first epoch
 of fine-tuning, leaving adapted predictions tethered to the parent.
 
 \begin{table}[t]
-  \caption{Test MSE on $\log(1+\mathrm{CPM})$ of HSC (chromosomes 1, 8, 21), mean $\pm$ sd over 3 seeds, by setting and percentage of training peaks with HSC labels. Zero-shot uses no HSC labels; the ridge at 100\% is one deterministic fit. $^\dagger$Tuned on validation (learning rate and step budget per percentage). recal.: label-matched recalibrated parent, Setting D only; $^\ddagger$fitted on the 10\% subset. D has no probe run and uses the weight moving average at 100\% only, so compare D within a row.}
+  \caption{Test MSE on $\log(1+\mathrm{CPM})$ of HSC (chromosomes 1, 8, 21), mean $\pm$ sd over 3 seeds, by setting and percentage of training peaks with HSC labels. Zero-shot uses no HSC labels; the ridge at 100\% is one deterministic fit. $^\dagger$Tuned on validation (learning rate and step budget per percentage). (d): residual model; (b): fine-tuning; recal.: label-matched recalibrated parent, Setting D only; $^\ddagger$fitted on the 10\% subset. D has no probe run and uses the weight moving average at 100\% only, so compare D within a row.}
   \label{tab:headline}
   \centering
   \input{generated/table1.tex}
@@ -267,8 +268,8 @@ scratch gap at 1\% and 10\% in A, and \calClosedPctCOne{} and
 (\calGapAfterATen{} to \calGapAfterCOne) are seed-consistent. Further controls
 (shuffled labels, a donor hold-out) are in Appendix~\ref{sec:controls}.
 
-\paragraph{Explored choices.} Table~\ref{tab:explored} lists the choices we
-explored. In one-seed scratch runs, the dilated residual CNN had lower
+\paragraph{Explored choices.} In one-seed scratch runs
+(Table~\ref{tab:explored}), the dilated residual CNN had lower
 validation error than the Basset-style CNN, and 4\,kb inputs lower still;
 Settings C and D use them. For (b) and (d), the default learning rate was
 within \nmdBand{} of the best one.
