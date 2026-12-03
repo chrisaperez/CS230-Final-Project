@@ -25,7 +25,7 @@
 
 \author{%
   Christopher Alexander Perez \\
-  \texttt{SUNET: chrisp26@stanford.edu} \\
+  \texttt{chrisp26@stanford.edu} \\
 }
 
 \begin{document}
@@ -45,10 +45,10 @@ HSC hidden during pretraining, comparing zero-shot parent transfer, linear
 probing, a frozen parent plus a learned residual head and full fine-tuning
 against scratch networks and a 6-mer ridge across 1\% to 100\% of training
 peaks, four settings and three seeds. With 1\% of peaks labelled, the
-zero-shot parent has lower test MSE than scratch (tuned in B) in all four
+zero-shot parent has lower test MSE than scratch in all four
 settings (differences of \gapZSScratchAOne{} to \gapZSScratchCOne, confirmed on validation), yet
-adapting it on those labels produces no measurable difference in Settings A
-and C. A pre-registered replication from common myeloid to
+adapting it on those labels produces no measurable difference in two
+settings. A pre-registered replication from common myeloid to
 granulocyte--monocyte progenitors (CMP~$\to$~GMP) reproduces the zero-shot
 advantage at 1\% (\gmpGapZSScratchOne), but the hypothesis that adaptation
 alters error by less than $\pm\nmdBand$ is \gmpHOneFinal{}. In this dataset,
@@ -63,7 +63,9 @@ parts of their genome are accessible to regulatory proteins can be measured
 with ATAC-seq~\citep{buenrostro2013atac}, and convolutional networks (CNNs)
 learn to predict such measurements from DNA
 sequence~\citep{zhou2015deepsea,kelley2016basset}, usually from many labelled
-regions. HSCs are rare, so their labels are scarce, but their nearest
+regions. A trained model can then predict how a DNA variant changes
+accessibility, which helps interpret variants linked to
+disease~\citep{zhou2015deepsea}. HSCs are rare, so their labels are scarce, but their nearest
 neighbour, the multipotent progenitor (MPP), is nearly identical in
 accessibility ($r=\hscRParentChildTrain$ across our training peaks). We ask:
 when few HSC labels are available, does starting from a model of such a
@@ -81,7 +83,7 @@ three seeds, and replicate the design from the common myeloid progenitor (CMP)
 to the granulocyte--monocyte progenitor (GMP).
 
 With 1\% of training peaks labelled, the zero-shot parent has lower test
-error than the scratch CNN (tuned in B) in all four settings (differences of
+error than the scratch CNN (even when tuned) in all four settings (differences of
 \gapZSScratchAOne{} to \gapZSScratchCOne{} in mean squared error), and training on the HSC labels on
 top of it changes the error by less than we can detect at 1\% in two
 settings. On CMP~$\to$~GMP the zero-shot advantage repeats, but the
@@ -139,26 +141,30 @@ simple non-learned predictors are in Appendix~\ref{sec:fullres}.
 \label{sec:methods}
 \paragraph{Networks and methods.} Settings A and B use a Basset-style CNN with
 batch normalization~\citep{ioffe2015batchnorm}, and Settings C and D a dilated
-residual CNN (Appendix~\ref{sec:hyper}). The \emph{parent} is the network with
-one output per cell type, trained on all training peaks with the HSC loss
-masked; its stopping epoch is chosen on the validation loss of the other 12
-outputs, so it never sees an HSC label. Its MPP output is the
+residual CNN (Appendix~\ref{sec:hyper}). The \emph{parent} $f$ is the network
+with one output $f_c$ per cell type $c$, trained on all $N$ training peaks with
+the HSC loss masked:
+\begin{equation}
+  \textstyle \mathcal{L}_{\mathrm{parent}} = \frac{1}{12N} \sum_{i=1}^{N} \sum_{c \neq \mathrm{HSC}} \bigl(f_c(x_i) - y_{ic}\bigr)^2,
+\end{equation}
+where $x_i$ is the one-hot sequence of peak $i$ and $y_{ic}$ its label in cell
+type $c$. Its stopping epoch is chosen on the validation loss of the other 12
+outputs, so it never sees an HSC label. Its MPP output $f_{\mathrm{MPP}}$ is the
 \emph{zero-shot} HSC prediction. The \emph{linear probe} retrains only the
-parent's last layer. Method \emph{(d)} freezes the parent's weights (its batch-normalization
-statistics still update; Appendix~\ref{sec:controls}) and adds the output of a
-small CNN whose last layer starts at zero, so training starts from the
-parent's prediction. Method \emph{(b)} fine-tunes all
+parent's last layer. Method \emph{(d)} predicts $f_{\mathrm{MPP}}(x) + g(x)$, where
+$g$ is a small CNN whose last layer starts at zero, so training starts from the
+parent's prediction; the parent's weights stay frozen (its batch-normalization
+statistics still update; Appendix~\ref{sec:controls}). Method \emph{(b)} fine-tunes all
 weights. The probe and (b) start from the MPP head. The \emph{scratch} CNN starts from
 random weights; the \emph{6-mer ridge} regresses on counts of all 6-letter
-words (penalty chosen on validation). In Setting D we also fit a \emph{recalibrated parent} $a+b\,z$
+words. In Setting D we also fit a \emph{recalibrated parent} $a+b\,z$
 ($z$ the zero-shot prediction) by least squares on the labelled peaks the
 adapted models see (``label-matched'').
 
 \paragraph{Training.} All networks minimise mean squared error with
 Adam~\citep{kingma2015adam} (with decoupled weight decay~\citep{loshchilov2019adamw} in Settings C and D), batch size 256, a one-cycle learning-rate schedule
 and gradient clipping, with reverse-complement augmentation; we keep the epoch
-with the lowest validation MSE (early stopping; details in
-Appendix~\ref{sec:hyper}). Early stopping, the ridge penalty and all tuning use
+with the lowest validation MSE (early stopping). Early stopping, the ridge penalty and all tuning use
 the full validation set (\nPeaksVal{} peaks) at every percentage, about eight
 times the 1\% training labels. Fine-tuning uses one tenth of the base learning rate
 of $3\times10^{-4}$, the probe and (d) one third. Setting A is this original
@@ -248,7 +254,7 @@ of fine-tuning, leaving adapted predictions tethered to the parent.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/fig1_learning_curve.pdf}
-  \caption{Test MSE against the percentage of training peaks with HSC labels (log scale) in Settings A--C (Setting D: Table~\ref{tab:headline}). Points are means over 3 seeds and error bars the seed sd; the dashed line and grey band are the zero-shot parent (mean $\pm$ sd).}
+  \caption{Test MSE against the percentage of training peaks with HSC labels (log scale) in Settings A--C (Setting D: Table~\ref{tab:headline}). Points are means over 3 seeds and error bars the seed sd.}
   \label{fig:learning-curve}
 \end{figure}
 
@@ -258,9 +264,14 @@ scale, we fit a slope and offset on validation to both the parent and scratch:
 this closes \calClosedPctAOne{} and \calClosedPctATen{} of the zero-shot $-$
 scratch gap at 1\% and 10\% in A, and \calClosedPctCOne{} and
 \calClosedPctCTen{} in C (B and D not tested); the remaining gaps
-(\calGapAfterATen{} to \calGapAfterCOne) are seed-consistent. Further controls,
-including shuffled labels and a donor hold-out, and the explored design choices
-are in Appendix~\ref{sec:controls}.
+(\calGapAfterATen{} to \calGapAfterCOne) are seed-consistent. Further controls
+(shuffled labels, a donor hold-out) are in Appendix~\ref{sec:controls}.
+
+\paragraph{Explored choices.} Table~\ref{tab:explored} lists the choices we
+explored. In one-seed scratch runs, the dilated residual CNN had lower
+validation error than the Basset-style CNN, and 4\,kb inputs lower still;
+Settings C and D use them. For (b) and (d), the default learning rate was
+within \nmdBand{} of the best one.
 
 \paragraph{A second pair: CMP $\to$ GMP.} To test a less similar pair
 ($r=\gmpRParentChildTrain$ on training peaks, against \hscRParentChildTrain{}
@@ -310,14 +321,14 @@ about \varDeltaReproducible{} is reproducible across donors. This is an upper
 bound on the HSC-specific signal available to learn, not a measurement of what
 causes the remaining error. In the fifth of test peaks where HSC is most open
 relative to MPP, every model, scratch included, under-predicts (mean bias
-\ebTopBiasScratchA{} to \ebTopBiasZSA{} in A at 100\%; Setting A and C details
-in Figure~\ref{fig:error-bins} in the appendix).
+\ebTopBiasScratchA{} to \ebTopBiasZSA{} in A at 100\%;
+Figure~\ref{fig:error-bins} in the appendix).
 
 \paragraph{Limitations.} We use one dataset, one main parent--child pair and
-one replication pair. Scarcity is in labelled peaks, not samples, and HSC and
+one replication pair. Scarcity is in labelled peaks, not samples; HSC and
 MPP samples share donors. Three seeds detect only differences of about
 \powAdaptTen{} to \powAdaptNinety{} MSE for adaptation (scratch: Appendix~\ref{sec:fullres}).
-The test chromosomes were reused across project phases. At 100\% no CNN has a
+Test chromosomes were reused across project phases. At 100\% no CNN has a
 real lead over the 6-mer ridge.
 
 One likely but untested limit on adaptation is the narrow margin separating

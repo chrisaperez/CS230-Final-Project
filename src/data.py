@@ -1,4 +1,6 @@
-"""Peak-level sequence -> log-CPM targets. Chromosome splits match eda_replicates.py."""
+"""Load the peaks and their labels. A peak's label for a cell type is log(1 + CPM), averaged over that cell type's samples.
+Peaks are split by chromosome: TEST and VAL below, and the rest is train.
+PeakDataset reads DNA from the genome file (train.py does not use it; it reads the cached sequences)."""
 import numpy as np, pandas as pd, torch
 from pathlib import Path
 from pyfaidx import Fasta

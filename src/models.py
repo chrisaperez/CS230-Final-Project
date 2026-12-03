@@ -1,3 +1,9 @@
+"""The networks used in the report.
+ConvTower: the Basset-style CNN of Settings A and B ("base" in ARCHS).
+DilatedRes: the dilated residual CNN of Settings C and D ("dres").
+FlatTower: ConvTower with a head that keeps position ("flat"; an explored choice in Table 3).
+Residual: method (d). It adds a small CNN, whose last layer starts at zero, to the frozen parent's MPP output.
+Norm picks the normalization layer: batch norm by default; layer and group norm were explored (Table 3)."""
 import torch, torch.nn as nn
 def Norm(kind, c):
     """'bn' (default, unchanged state-dict keys), 'gn' (GroupNorm 8 groups), 'ln' (GroupNorm 1 group = LayerNorm over C,L)."""

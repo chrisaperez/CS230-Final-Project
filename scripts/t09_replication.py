@@ -1,7 +1,7 @@
-"""Replication of the core comparison on stronger CNNs. Usage: python src/t09_replication.py dres1k | ctx4k
-dres1k: runs from src/q_C.sh (./runs, one recipe: dres, 1 kb, wd 0.05, EMA off).  ctx4k: EXISTING runs in ../final_project/runs
-(dres, 4 kb; 100% rows trained with EMA 0.998, 1%/10% rows without -> compare within a row only).
-Also evaluates each pretrain's MPP head zero-shot (eval only). -> results/t09_<which>.csv, results/t09_<which>_paired.txt"""
+"""Settings B, C and D: collect the runs of one setting and compare the methods (t03_summary.py does this for Setting A).
+Run: PYTHONPATH=src:scripts python scripts/t09_replication.py SETTING, where SETTING is base27 (B), dres1k (C) or ctx4k (D).
+Also scores each parent's MPP output on HSC (zero-shot). Output: results/t09_SETTING.csv and results/t09_SETTING_paired.txt.
+In D, only the 100% runs used weight averaging (EMA), so compare methods within one fraction, not across fractions."""
 import sys, os, json, numpy as np, pandas as pd, torch, torch.nn.functional as F
 import xp
 EXP, MS1, OUT, _rest = xp.paths()

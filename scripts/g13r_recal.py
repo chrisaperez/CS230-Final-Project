@@ -195,7 +195,7 @@ for s in SEEDS:
     zva = ZVT[s][:len(va)]; a, b = affine_fit(zva, yva); VFIT[s] = dict(seed=s, a=a, b=b, n=len(va), pre_sha=PRE_SHA[s], val_mse=mse(a + b * zva, yva), val_mse_id=mse(zva, yva),
                                                                           train_mse=mse(a + b * ZTR[s], ytr), train_mse_id=mse(ZTR[s], ytr))
 exp_slopes = (0.81, 0.88, 0.98)
-check("c", all(round(VFIT[s]["b"], 2) == exp_slopes[s] for s in SEEDS), "R_VAL slopes (fit on all validation peaks) " + ", ".join(f"seed {s}: {VFIT[s]['b']:.4f}" for s in SEEDS) + " round to 0.81 / 0.88 / 0.98 (g13_recheck.py:46)")
+check("c", all(round(VFIT[s]["b"], 2) == exp_slopes[s] for s in SEEDS), "R_VAL slopes (fit on all validation peaks) " + ", ".join(f"seed {s}: {VFIT[s]['b']:.4f}" for s in SEEDS) + " round to 0.81 / 0.88 / 0.98")
 bad = [(k, v["train_mse"], v["train_mse_id"]) for k, v in FIT.items() if not v["train_mse"] <= v["train_mse_id"] + 1e-12]
 check("d", not bad, "least-squares sanity check: per fit, R_LM training MSE on S <= identity map's training MSE on S (all 9 fits" + ("; violations " + str(bad) if bad else "") + "); cannot detect index misalignment, the identity map lies inside the affine family")
 say("fits (R_LM on S_(s,f); training and validation MSE; validation is out of sample):")

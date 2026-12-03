@@ -1,7 +1,7 @@
-"""Second source of uncertainty: which test peaks we happened to get. Seed sd (t03) measures training noise only.
-For each comparison and fraction: per-peak squared-error difference averaged over the 3 seeds, then a 1 Mb block bootstrap
-(2000 resamples of genomic blocks) of the mean difference. Output: results/t10_bootstrap.csv.
-Run: PYTHONPATH=src python src/t10_bootstrap.py"""
+"""Setting A: how much do the comparisons depend on which test peaks we have? (The seed sd only measures training noise.)
+For each pair of methods and each fraction: the per-peak difference in squared error, averaged over the 3 seeds.
+Then 2000 resamples of 1 Mb genome blocks give a 95% interval for the mean difference. Output: results/t10_bootstrap.csv.
+Run: PYTHONPATH=src:scripts python scripts/t10_bootstrap.py"""
 import numpy as np, pandas as pd, os
 import xp
 EXP, MS1, OUT, _rest = xp.paths()
