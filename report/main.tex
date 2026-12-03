@@ -21,7 +21,7 @@
 \input{generated/macros_rtrain.tex}
 \input{generated/macros_g13r.tex}
 
-\title{Parent Cell-Type Transfer for Scarce HSC Labels}
+\title{HSC Labels Add Little to a Parent Cell-Type Model}
 
 \author{%
   Christopher Alexander Perez \\
@@ -46,9 +46,9 @@ probing, a frozen parent plus a learned residual head and full fine-tuning
 against scratch networks and a 6-mer ridge across 1\% to 100\% of training
 peaks, four settings and three seeds. With 1\% of peaks labelled, the
 zero-shot parent has lower test MSE than scratch in all four
-settings (differences of \gapZSScratchAOne{} to \gapZSScratchCOne, confirmed on validation), yet
-adapting it on those labels produces no measurable difference in two
-settings. A pre-registered replication from common myeloid to
+settings (differences of \gapZSScratchAOne{} to \gapZSScratchCOne, confirmed on validation).
+Adapting it changes its mean test MSE by less than \nmdBand{} in three of the
+four settings, at every label fraction, even 100\%. A pre-registered replication from common myeloid to
 granulocyte--monocyte progenitors (CMP~$\to$~GMP) reproduces the zero-shot
 advantage at 1\% (\gmpGapZSScratchOne), but the hypothesis that adaptation
 alters error by less than $\pm\nmdBand$ is \gmpHOneFinal{}. In this dataset,
@@ -84,9 +84,9 @@ to the granulocyte--monocyte progenitor (GMP).
 
 With 1\% of training peaks labelled, the zero-shot parent has lower test
 error than the scratch CNN (even when tuned) in all four settings (differences of
-\gapZSScratchAOne{} to \gapZSScratchCOne{} in mean squared error), and training on the HSC labels on
-top of it changes the error by less than we can detect at 1\% in two
-settings. On CMP~$\to$~GMP the zero-shot advantage repeats, but the
+\gapZSScratchAOne{} to \gapZSScratchCOne{} in mean squared error). Training on the HSC labels on
+top of it changes the mean error by less than \nmdBand{} in three settings, at
+every label fraction, even 100\%. On CMP~$\to$~GMP the zero-shot advantage repeats, but the
 hypothesis that adaptation changes the error by less than $\pm\nmdBand$ is
 \gmpHOneFinal{}.
 
@@ -182,11 +182,12 @@ test numbers, so no setting is free of test exposure.
 parent pretrained with seed $s$. For a comparison ``X $-$ Y'' (negative: X has
 the lower error) we pair the seeds and compute the mean and sd of the 3
 differences and a seed-inclusive 95\% interval that combines the seed sd with a
-bootstrap over 1\,Mb blocks of test peaks (Appendix~\ref{sec:hyper}). A difference is
-\emph{real} if all 3 seeds share its sign, it exceeds 2\,sd and the interval
-excludes 0; it shows \emph{no measurable difference} (NMD) if the seeds look
-like noise and the interval lies inside $\pm\nmdBand$; otherwise it is
-\emph{inconclusive}. NMD means ``smaller than we can detect'', not ``equal''. We use words such as
+bootstrap over 1\,Mb blocks of test peaks (Appendix~\ref{sec:hyper}). Each difference
+gets a label. \emph{Real}: all 3 seeds share its sign, it exceeds 2\,sd and
+the interval excludes 0, so noise is unlikely. \emph{No measurable
+difference}: the seeds look like noise and the interval lies inside
+$\pm\nmdBand$, so any true difference is too small to detect.
+\emph{Inconclusive}: neither. We use words such as
 ``improves'' only for real gaps of at least \strongGap. The rule was fixed in
 advance; the seed-inclusive interval was added after the first results and can
 only weaken claims.
@@ -231,7 +232,7 @@ zero-shot difference in A to C is below \nmdBand{} in magnitude, and the only
 one that is real and confirmed on validation is (d) in B at 100\%
 (\gapDresZSBHundred{}). Early
 stopping often kept the first epoch of fine-tuning (\epFirstA{} of \epRunsA{}
-runs in A; B to D in Appendix~\ref{sec:fullres}), and the adapted models' test predictions in A correlate with the parent's
+runs in A, Figure~\ref{fig:curves}; B to D in Appendix~\ref{sec:fullres}), and the adapted models' test predictions in A correlate with the parent's
 at $r\ge\epRParentMinA$. In Setting D, with 4\,kb inputs, the raw parent is poorly scaled, so
 we compare adaptation with the label-matched recalibrated parent: (b) has lower
 error at 1\%, 10\% and 100\% (\gapFtRecalLMDOne, \gapFtRecalLMDTen,
@@ -417,7 +418,7 @@ label-matched recalibrated parent, (b) shows seed-consistent differences of
 \gapFtRecalLMDOne, \gapFtRecalLMDTen{} and \gapFtRecalLMDHundred{} at 1\%,
 10\% and 100\% (real; the 100\% reference is fitted on the 10\% subset) and
 (d) of \gapDresRecalLMDOne, \gapDresRecalLMDTen{} (real) and
-\gapDresRecalLMDHundred{} (NMD), all far below \strongGap; we draw no trend
+\gapDresRecalLMDHundred{} (no measurable difference), all far below \strongGap; we draw no trend
 across fractions.
 
 \subsection{Validation-set mirror of Table 1}
@@ -506,6 +507,18 @@ Three caveats apply. The rescaling is fitted on training peaks, which the pretra
   \centering
   \input{generated/table_g13r.tex}
 \end{table}
+
+\subsection{Labels and training curves}
+\label{sec:curves}
+Figure~\ref{fig:curves} shows how closely the HSC labels follow the MPP labels,
+and how training on 1\% of the HSC labels moves each model in Setting A.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig4_labels_curves.pdf}
+  \caption{Left: HSC against MPP label ($\log(1+\mathrm{CPM})$) on the \nPeaksTrain{} training peaks ($r=\hscRParentChildTrain$); darker hexagons hold more peaks (log scale), and the dashed line is $y=x$. Right: Setting A at 1\% labels, 3 seeds: validation MSE after each training epoch minus that of the zero-shot parent of the same seed. The probe and (d) stay within \nmdBand{} of the parent, (b) is best after its first epoch, and scratch starts far above the plotted range and stays above the parent; training scratch longer changes its test error by \stepsGapTestOne{} $\pm$ \stepsGapTestOneSd{} (Appendix~\ref{sec:controls}).}
+  \label{fig:curves}
+\end{figure}
 
 \subsection{Reproduction instructions}
 Every number in this report is produced by scripts from the saved run outputs and reaches the text only through generated macro files. Regenerating the result files reproduces the stored values to within \reproMaxNonRidge{} (ridge files within \reproMaxRidge), and retraining three runs changed their test MSE by \reproRcScratchOneTest, \reproRcDresOneTest{} and \reproRcScratchHundredTest.

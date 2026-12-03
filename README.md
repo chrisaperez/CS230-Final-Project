@@ -71,11 +71,13 @@ replication and check runs go in `runs/` at the repository root. Then, from the 
 
 ```
 EXP_ROOT=/path/to/exp MS1_ROOT=/path/to/ms1 PYTHONPATH=src:scripts python scripts/make_report_assets.py
+EXP_ROOT=/path/to/exp MS1_ROOT=/path/to/ms1 PYTHONPATH=src:scripts python scripts/fig4_labels_curves.py
 tectonic report/main.tex
 ```
 
-`make_report_assets.py` rewrites `report/generated/` and `report/figures/`; with the original run
-outputs the files come out byte-identical.
+`make_report_assets.py` rewrites `report/generated/` and Figures 1–3 in `report/figures/`, and
+`fig4_labels_curves.py` draws Figure 4; with the original run outputs the files come out
+byte-identical.
 
 ## What each script makes
 
@@ -101,7 +103,8 @@ The analysis scripts are in `scripts/`. Run them from the repository root with
 | `c2_epoch_selection.py` | `results/c2_epoch_selection.csv` | how often early stopping kept the first epoch (Section 5.1) |
 | `d_recal_labelmatched.py` | `results/d_recal_labelmatched.csv` | recalibrated parent fitted on the labelled training peaks (Setting D, Table 1) |
 | `r_parent_child_train.py` | `report/generated/macros_rtrain.tex` | correlation of MPP and HSC on training peaks (Abstract, Sections 1 and 5.2) |
-| `run_g4_ra.sh`, `compare_results.py` | reruns the Table 1 scripts, then `results/g4_ra_comparison.txt` | reproduction check (Appendix A.9) |
+| `run_g4_ra.sh`, `compare_results.py` | reruns the Table 1 scripts, then `results/g4_ra_comparison.txt` | reproduction check (Appendix A.10) |
+| `fig4_labels_curves.py` | `report/figures/fig4_labels_curves.pdf` | HSC and MPP labels, and training curves at 1% labels (Figure 4) |
 | `make_report_assets.py` | `report/generated/`, `report/figures/` | all other tables, figures and numbers |
 | `xp.py` | none | shared helpers |
 
