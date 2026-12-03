@@ -1,0 +1,5 @@
+ridge test MSE t01_baselines vs t03_runs: max abs diff 0.00e+00
+table 2: 69 csv-derived runs re-read from metrics.json; max |val(metrics.json) - val_mse(csv)| = 0.00e+00
+fig2 observed r(cell type, HSC) on train peaks: MPP 0.979, CMP 0.844, LMPP 0.849, GMP 0.788, MEP 0.664, CLP 0.555, B 0.460, Mono 0.497, CD4+ T cell 0.458, CD8+ T cell 0.440, NK 0.465, Ery 0.370
+macros: 1990
+table 2 rows: 31

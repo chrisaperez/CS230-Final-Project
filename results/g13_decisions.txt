@@ -1,0 +1,27 @@
+Replication decisions (child GMP, parent CMP; source batch; batch runs/G13_batch_r2); rules: amended H1 rule
+
+H1 FINAL (primary: seed-inclusive 95% interval inside [-0.01, +0.01] for all 9 cells, then the band mirror): inconclusive
+H1 primary test decision (seed-inclusive interval, before the mirror): inconclusive
+
+H1 sensitivity grid (rows = interval used for the test decision, columns = validation mirror; entries are the final H1 outcome):
+  interval                               test only      band           seedrule       strict        
+  seed-inclusive 95% interval (primary)  inconclusive   inconclusive   inconclusive   inconclusive  
+  block-bootstrap 95% CI (pre-registered rule)     negative       negative       negative       negative      
+
+H1 cells: test status under both intervals; validation mean in band; validation seed-only t-interval (mean +- t_0.975,2 sd/sqrt(3)):
+  probe - zero-shot  0.01 mean -0.0039 sd 0.0032 | seed-incl [-0.0110, +0.0032] straddles | block [-0.0051, -0.0027] inside    | val mean -0.0024 in band yes val t-interval [-0.0076, +0.0028] seed rule val noise agree True label inconclusive
+  probe - zero-shot  0.10 mean -0.0142 sd 0.0034 | seed-incl [-0.0208, -0.0076] straddles | block [-0.0165, -0.0118] outside   | val mean -0.0110 in band no  val t-interval [-0.0172, -0.0048] seed rule val real agree True label real
+  probe - zero-shot  1.00 mean -0.0161 sd 0.0040 | seed-incl [-0.0238, -0.0083] straddles | block [-0.0186, -0.0134] outside   | val mean -0.0123 in band no  val t-interval [-0.0199, -0.0046] seed rule val real agree True label real
+  (d) - zero-shot   0.01 mean -0.0059 sd 0.0057 | seed-incl [-0.0185, +0.0068] straddles | block [-0.0077, -0.0039] inside    | val mean -0.0036 in band yes val t-interval [-0.0156, +0.0084] seed rule val noise agree True label inconclusive
+  (d) - zero-shot   0.10 mean -0.0111 sd 0.0067 | seed-incl [-0.0262, +0.0040] straddles | block [-0.0133, -0.0089] straddles | val mean -0.0091 in band yes val t-interval [-0.0223, +0.0040] seed rule val noise agree True label inconclusive
+  (d) - zero-shot   1.00 mean -0.0158 sd 0.0066 | seed-incl [-0.0297, -0.0019] straddles | block [-0.0188, -0.0127] outside   | val mean -0.0133 in band no  val t-interval [-0.0256, -0.0010] seed rule val real agree True label real
+  (b) - zero-shot   0.01 mean -0.0084 sd 0.0083 | seed-incl [-0.0281, +0.0113] straddles | block [-0.0100, -0.0066] inside    | val mean -0.0063 in band yes val t-interval [-0.0249, +0.0123] seed rule val noise agree True label inconclusive
+  (b) - zero-shot   0.10 mean -0.0119 sd 0.0074 | seed-incl [-0.0292, +0.0053] straddles | block [-0.0138, -0.0100] straddles | val mean -0.0114 in band no  val t-interval [-0.0252, +0.0024] seed rule val real agree False label inconclusive
+  (b) - zero-shot   1.00 mean -0.0138 sd 0.0057 | seed-incl [-0.0259, -0.0018] straddles | block [-0.0163, -0.0113] outside   | val mean -0.0124 in band no  val t-interval [-0.0246, -0.0001] seed rule val real agree True label real
+
+H2 test decision (label with the seed-inclusive interval, ZS - scratch at 1%): supported
+H2 validation mirror: -> final H2 = supported; 'beats' wording allowed: False
+  mean -0.0335 sd 0.0037 signs 3/3 neg seed-incl [-0.0407, -0.0263] block CI [-0.0386, -0.0286] label real | val mean -0.0325 rule real agree True
+
+train-mean test MSE 0.5272; the +-0.01 band is 1.90% of it
+r(CMP, GMP) on train peaks 0.7937

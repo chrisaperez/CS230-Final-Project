@@ -1,0 +1,501 @@
+\documentclass{article}
+
+\PassOptionsToPackage{numbers,compress}{natbib}
+\usepackage[final]{neurips_2026}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+\usepackage{graphicx}       % figures
+\newcommand{\nmdBand}{0.01}   % "no measurable difference" band, +-\nmdBand MSE
+\newcommand{\strongGap}{0.04} % minimum real gap for "beats"/"outperforms"/"improves"
+
+\input{generated/macros.tex}
+\input{generated/macros_g13.tex}
+\input{generated/macros_rtrain.tex}
+\input{generated/macros_g13r.tex}
+
+\title{Parent Cell-Type Transfer for Scarce HSC Labels}
+
+\author{%
+  Christopher Alexander Perez \\
+  \texttt{SUNET: chrisp26@stanford.edu} \\
+}
+
+\begin{document}
+
+\maketitle
+
+
+\begin{abstract}
+Hematopoietic stem cells (HSCs) sustain the entire blood system, yet their
+rarity makes chromatin accessibility measurements scarce even as their
+immediate progeny, multipotent progenitors (MPPs), are far more abundant
+and nearly identical across regulatory landscapes ($r=\hscRParentChildTrain$
+on training peaks). To test whether a parent cell type can substitute for
+scarce stem-cell labels, we trained convolutional networks to predict HSC
+$\log(1+\mathrm{CPM})$ from 1\,kb DNA windows (4\,kb in one setting), with
+HSC hidden during pretraining, comparing zero-shot parent transfer, linear
+probing, a frozen parent plus a learned residual head and full fine-tuning
+against scratch networks and a 6-mer ridge across 1\% to 100\% of training
+peaks, four settings and three seeds. With 1\% of peaks labelled, the
+zero-shot parent has lower test MSE than scratch (tuned in B) in all four
+settings (differences of \gapZSScratchAOne{} to \gapZSScratchCOne, confirmed on validation), yet
+adapting it on those labels produces no measurable difference in Settings A
+and C. A pre-registered replication from common myeloid to
+granulocyte--monocyte progenitors (CMP~$\to$~GMP) reproduces the zero-shot
+advantage at 1\% (\gmpGapZSScratchOne), but the hypothesis that adaptation
+alters error by less than $\pm\nmdBand$ is \gmpHOneFinal{}. In this dataset,
+when target labels are scarce and a closely matched lineage neighbour is
+available, the predictive power comes mostly from the parent's predictions
+rather than from adapting to rare target examples.
+\end{abstract}
+
+\section{Introduction}
+Hematopoietic stem cells (HSCs) give rise to every blood cell type. Which
+parts of their genome are accessible to regulatory proteins can be measured
+with ATAC-seq~\citep{buenrostro2013atac}, and convolutional networks (CNNs)
+learn to predict such measurements from DNA
+sequence~\citep{zhou2015deepsea,kelley2016basset}, usually from many labelled
+regions. HSCs are rare, so their labels are scarce, but their nearest
+neighbour, the multipotent progenitor (MPP), is nearly identical in
+accessibility ($r=\hscRParentChildTrain$ across our training peaks). We ask:
+when few HSC labels are available, does starting from a model of such a
+``parent'' cell type help, where does the help come from, and what limits it?
+
+The input of our model is a one-hot encoded 1\,kb DNA window (4\,kb in one
+setting) centred on an accessible region (a ``peak''); the output is one
+number, the accessibility of that peak in HSCs as $\log(1+\mathrm{CPM})$. We
+reveal HSC labels for only 1\% to 100\% of the training peaks and compare
+methods that let these labels change more and more of a parent network
+trained with HSC hidden: the parent as is (zero-shot), a linear probe, a frozen
+parent plus a learned residual, and full fine-tuning. Baselines are the same
+CNN trained from scratch and a 6-mer ridge. We use four training settings and
+three seeds, and replicate the design from the common myeloid progenitor (CMP)
+to the granulocyte--monocyte progenitor (GMP).
+
+With 1\% of training peaks labelled, the zero-shot parent has lower test
+error than the scratch CNN (tuned in B) in all four settings (differences of
+\gapZSScratchAOne{} to \gapZSScratchCOne{} in mean squared error), and training on the HSC labels on
+top of it changes the error by less than we can detect at 1\% in two
+settings. On CMP~$\to$~GMP the zero-shot advantage repeats, but the
+hypothesis that adaptation changes the error by less than $\pm\nmdBand$ is
+\gmpHOneFinal{}.
+
+\section{Related work}
+\paragraph{Sequence models of accessibility.} Multitask CNNs such as
+DeepSEA~\citep{zhou2015deepsea} and Basset~\citep{kelley2016basset} predict
+accessibility and other chromatin features from sequence across many cell
+types. Basenji~\citep{kelley2018basenji} and Enformer~\citep{avsec2021enformer}
+extend the input to long sequences, and
+ChromBPNet~\citep{pampari2024chrombpnet} models base-resolution ATAC-seq
+profiles.
+AI-TAC~\citep{maslova2020aitac} models ATAC-seq of 81 mouse immune cell types,
+and bpAI-TAC~\citep{chandra2025bpaitac} adds base-resolution targets. These
+models are trained with abundant labels, and the profile models need
+read-level data rather than the counts per peak we have. Our 6-mer ridge baseline is a simple form of
+the k-mer models of~\citet{ghandi2014gkmsvm} and~\citet{lee2016lsgkm}.
+
+\paragraph{Transfer across cell types.}
+ChromTransfer~\citep{salvatore2023chromtransfer} is the closest prior work: it
+pretrains a cell-type-agnostic classifier of open versus closed regions on
+ENCODE DNase-hypersensitive sites and fine-tunes it for individual cell lines,
+which did better than training from scratch and needed less data. We instead
+regress accessibility, transfer from a lineage neighbour rather than a pooled
+model, and test the parent with no target labels at all. Features transfer less well as tasks grow
+apart~\citep{yosinski2014transferable}, and fine-tuning can distort pretrained
+features compared with a linear probe~\citep{kumar2022finetuning}, so we
+compare both.
+
+\section{Dataset}
+We use the bulk ATAC-seq read counts per peak of
+\citet{corces2016lineage} (GEO accession GSE74912, genome build hg19) for
+sorted normal human blood cells of \nCellTypes{} cell types, from HSC and MPP
+through progenitors such as CMP and GMP to mature cells. NCBI places no
+restrictions on reuse of GEO data, and the record adds no license; the UCSC
+hg19 sequence is free for public use. HSC has
+\nHSCSamples{} samples from \nDonors{} donors, and MPP \nMPPSamples{} samples
+from the same donors. For each sample we compute counts per million (CPM) over
+all peaks of the library and take $\log(1+\mathrm{CPM})$; the label of a cell
+type is the mean over its samples. We keep peaks on chromosomes 1--22 and X
+whose mean CPM across cell types is at least 1, a fixed rule that uses all
+cell types' labels on all splits and defines the evaluation set; this leaves
+\nPeaksTotal{} peaks. Because neighbouring peaks can have nearly identical
+sequence, we split by chromosome: test is chromosomes 1, 8 and 21
+(\nPeaksTest{} peaks), validation 9 and 18 (\nPeaksVal), and training the rest
+(\nPeaksTrain). Each seed reveals HSC labels for a random 1\%, 3\%, 10\%, 30\%
+or 100\% of the training peaks (1\% is \nPeaksOnePct{} peaks), the same subset for every
+method, so scarcity is in labelled peaks, not in samples. The HSC labels have split-half
+reliability \hscReliability{} (Spearman--Brown corrected); the errors of two
+simple non-learned predictors are in Appendix~\ref{sec:fullres}.
+
+\section{Methods}
+\label{sec:methods}
+\paragraph{Networks and methods.} Settings A and B use a Basset-style CNN with
+batch normalization~\citep{ioffe2015batchnorm}, and Settings C and D a dilated
+residual CNN (Appendix~\ref{sec:hyper}). The \emph{parent} is the network with
+one output per cell type, trained on all training peaks with the HSC loss
+masked; its stopping epoch is chosen on the validation loss of the other 12
+outputs, so it never sees an HSC label. Its MPP output is the
+\emph{zero-shot} HSC prediction. The \emph{linear probe} retrains only the
+parent's last layer. Method \emph{(d)} freezes the parent's weights (its batch-normalization
+statistics still update; Appendix~\ref{sec:controls}) and adds the output of a
+small CNN whose last layer starts at zero, so training starts from the
+parent's prediction. Method \emph{(b)} fine-tunes all
+weights. The probe and (b) start from the MPP head. The \emph{scratch} CNN starts from
+random weights; the \emph{6-mer ridge} regresses on counts of all 6-letter
+words (penalty chosen on validation). In Setting D we also fit a \emph{recalibrated parent} $a+b\,z$
+($z$ the zero-shot prediction) by least squares on the labelled peaks the
+adapted models see (``label-matched'').
+
+\paragraph{Training.} All networks minimise mean squared error with
+Adam~\citep{kingma2015adam} (with decoupled weight decay~\citep{loshchilov2019adamw} in Settings C and D), batch size 256, a one-cycle learning-rate schedule
+and gradient clipping, with reverse-complement augmentation; we keep the epoch
+with the lowest validation MSE (early stopping; details in
+Appendix~\ref{sec:hyper}). Early stopping, the ridge penalty and all tuning use
+the full validation set (\nPeaksVal{} peaks) at every percentage, about eight
+times the 1\% training labels. Fine-tuning uses one tenth of the base learning rate
+of $3\times10^{-4}$, the probe and (d) one third. Setting A is this original
+recipe. Setting B re-chose the learning rates of scratch and of the parent's
+pretraining on validation. Setting C uses the dilated
+network with weight decay on 1\,kb windows, and Setting D on 4\,kb windows with
+a moving average of the weights at 100\% only, so D is compared only within a
+fraction. The default recipe was fixed at the milestone after test numbers had
+been seen, and Setting B was launched after a one-seed check that also logged
+test numbers, so no setting is free of test exposure.
+
+\paragraph{Evaluation and labels.} We report test MSE on $\log(1+\mathrm{CPM})$
+(and Pearson $r$) over 3 seeds; at seed $s$ each adapted model starts from the
+parent pretrained with seed $s$. For a comparison ``X $-$ Y'' (negative: X has
+the lower error) we pair the seeds and compute the mean and sd of the 3
+differences and a seed-inclusive 95\% interval that combines the seed sd with a
+bootstrap over 1\,Mb blocks of test peaks (Appendix~\ref{sec:hyper}). A difference is
+\emph{real} if all 3 seeds share its sign, it exceeds 2\,sd and the interval
+excludes 0; it shows \emph{no measurable difference} (NMD) if the seeds look
+like noise and the interval lies inside $\pm\nmdBand$; otherwise it is
+\emph{inconclusive}. NMD means ``smaller than we can detect'', not ``equal''. We use words such as
+``improves'' only for real gaps of at least \strongGap. The rule was fixed in
+advance; the seed-inclusive interval was added after the first results and can
+only weaken claims.
+
+\paragraph{Test reuse.} Every run also wrote test metrics, and the main framing
+was first written on test numbers; after the milestone, no test number chose a
+model or setting. We therefore claim only where the seed rule computed on
+validation MSE agrees with the one on test (Table~\ref{tab:valmirror} in the
+appendix): in \nAgreeVal{} of \nCompTotal{} comparisons on HSC and
+\nAgreeGMP{} of \nCompGMP{} on GMP. The 3-seed rule acts roughly like a test at
+$p\approx\seedRulePval$, so a few of these \nCompAll{} comparisons are expected
+to be labelled real by chance.
+
+\section{Experiments and Results}
+All numbers are test MSE on HSC (chromosomes 1, 8, 21), means over 3 seeds,
+compared within a setting, with the labels of Section~\ref{sec:methods} and,
+where given, the seed-inclusive interval in brackets; scratch in B is the tuned
+one. Appendix~\ref{sec:corrections} retracts four statements of our milestone
+report.
+
+\subsection{Headline learning curve}
+\paragraph{Parent versus training from scratch.} With 1\% of training peaks
+labelled, the zero-shot parent has lower test error than scratch in every
+setting (Table~\ref{tab:headline}, Figure~\ref{fig:learning-curve}):
+\gapZSScratchAOne{} [\gapZSScratchAOneLo, \gapZSScratchAOneHi] in A, \gapZSScratchTunedBOne{} against the tuned scratch of
+B, \gapZSScratchCOne{} in C and \gapZSScratchDOne{} in D. All four are real,
+larger than \strongGap{} and confirmed on validation, so the result holds in
+both A and B. At 1\% the parent also has lower error than the ridge
+(\gapZSRidgeAOne{} to \gapZSRidgeCOne, real), and scratch higher
+(\gapScratchRidgeCOne{} to \gapScratchRidgeAOne, real). The advantage shrinks with more labels: at 10\% it is real in A
+(\gapZSScratchATen) and C (\gapZSScratchCTen) but inconclusive in B and D. At
+100\% no setting shows a parent advantage, and the ridge has lower error than
+the parent in A (\gapZSRidgeAHundred, real; inconclusive in B to D).
+
+\paragraph{Adapting the parent.} Training on the HSC labels on top of the
+parent changes the test error very little. At 1\% in A and C, the probe, (d)
+and (b) all show no measurable difference from the zero-shot parent (in A:
+\gapProbeZSAOne, \gapDresZSAOne{} and \gapFtZSAOne); at 1\% in B, (d) shows
+none, (b) is inconclusive and the probe is not claimable, as validation
+disagrees. At 10\% and 100\% the labels are mixed; every adaptation $-$
+zero-shot difference in A to C is below \nmdBand{} in magnitude, and the only
+one that is real and confirmed on validation is (d) in B at 100\%
+(\gapDresZSBHundred{}). Early
+stopping often kept the first epoch of fine-tuning (\epFirstA{} of \epRunsA{}
+runs in A; B to D in Appendix~\ref{sec:fullres}), and the adapted models' test predictions in A correlate with the parent's
+at $r\ge\epRParentMinA$. In Setting D, with 4\,kb inputs, the raw parent is poorly scaled, so
+we compare adaptation with the label-matched recalibrated parent: (b) has lower
+error at 1\%, 10\% and 100\% (\gapFtRecalLMDOne, \gapFtRecalLMDTen,
+\gapFtRecalLMDHundred; real), but these and the (d) differences are far below
+\strongGap{}, and we draw no trend across fractions (Appendix~\ref{sec:fullres}).
+
+At 1\% label availability, the parent network already predicts much of the
+HSC signal, allowing zero-shot transfer to avoid the generalization limits of
+networks trained from scratch. Once that shared foundation is in place,
+however, scarce HSC labels appear to carry too little unique signal to reshape
+the representations: in Setting A, early stopping usually kept the first epoch
+of fine-tuning, leaving adapted predictions tethered to the parent.
+
+\begin{table}[t]
+  \caption{Test MSE on $\log(1+\mathrm{CPM})$ of HSC (chromosomes 1, 8, 21), mean $\pm$ sd over 3 seeds, by setting and percentage of training peaks with HSC labels. Zero-shot uses no HSC labels; the ridge at 100\% is one deterministic fit. $^\dagger$Tuned on validation (learning rate and step budget per percentage). recal.: label-matched recalibrated parent, Setting D only; $^\ddagger$fitted on the 10\% subset. D has no probe run and uses the weight moving average at 100\% only, so compare D within a row.}
+  \label{tab:headline}
+  \centering
+  \input{generated/table1.tex}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_learning_curve.pdf}
+  \caption{Test MSE against the percentage of training peaks with HSC labels (log scale) in Settings A--C (Setting D: Table~\ref{tab:headline}). Points are means over 3 seeds and error bars the seed sd; the dashed line and grey band are the zero-shot parent (mean $\pm$ sd).}
+  \label{fig:learning-curve}
+\end{figure}
+
+\subsection{Controls and explored choices}
+\paragraph{Controls.} To check whether the parent's lead is only a matter of
+scale, we fit a slope and offset on validation to both the parent and scratch:
+this closes \calClosedPctAOne{} and \calClosedPctATen{} of the zero-shot $-$
+scratch gap at 1\% and 10\% in A, and \calClosedPctCOne{} and
+\calClosedPctCTen{} in C (B and D not tested); the remaining gaps
+(\calGapAfterATen{} to \calGapAfterCOne) are seed-consistent. Further controls,
+including shuffled labels and a donor hold-out, and the explored design choices
+are in Appendix~\ref{sec:controls}.
+
+\paragraph{A second pair: CMP $\to$ GMP.} To test a less similar pair
+($r=\gmpRParentChildTrain$ on training peaks, against \hscRParentChildTrain{}
+for MPP and HSC), we pre-registered a replication with parent CMP (pretrained
+with GMP hidden) and child GMP (Setting A recipe, 3 seeds;
+Table~\ref{tab:replication} and Appendix~\ref{sec:replication}). H2, that the
+zero-shot head has lower error than scratch at 1\%, is \gmpHTwoFinal:
+\gmpGapZSScratchOne, real and confirmed on validation, but smaller than
+\strongGap; zero-shot $-$ ridge there is \gmpGapZSRidgeOne{} (inconclusive; not
+pre-registered). H1, that adaptation changes the error by less than
+$\pm\nmdBand$, is \gmpHOneFinal: all nine seed-inclusive intervals cross
+$-\nmdBand$, and four correlated cells are real and confirmed on validation
+(\gmpGapFtZSHundred{} to \gmpGapProbeZSHundred). Under the registered rule,
+which used the block bootstrap alone, H1 would have been \gmpHOneBlockFinal; we
+changed the rule before any GMP test number was read.
+
+On GMP, where parent and child share less baseline correlation, label-driven
+adaptation lowers test error in four correlated cells, so equivalence within
+$\pm\nmdBand$ is not established, though with only two cell-type pairs we cannot separate lineage distance 
+from other structural differences between the transitions.
+
+\subsection{Where the gain comes from}
+In Setting A (original recipe), each of the parent's 12 outputs can serve as
+a zero-shot HSC predictor (Figure~\ref{fig:parent-identity} in the appendix). The error broadly
+rises as the cell type lies farther from HSC in the lineage tree and its
+measured accessibility correlates less with HSC: MPP gives \mseHeadMPP{}
+($r=\rObsTrainHeadMPP$ with HSC), the other progenitors \mseHeadCMP{} to
+\mseHeadCLP, and mature cells and erythroid precursors \mseHeadB{} to \mseHeadEry. With a distant parent,
+adaptation changes the error a lot: from the monocyte output (\mseHeadMono{}
+zero-shot), (d) reaches \mseDresMonoParentOne{} at 1\% and
+\mseDresMonoParentHundred{} at 100\%. A parent pretrained on MPP alone is as
+good as the 12-cell-type parent (\gapMPPOnlyParentA{} $\pm$
+\gapMPPOnlyParentASd).
+
+In Setting A (original recipe), this gradient across the hematopoietic tree is
+consistent with the gain depending on how close the parent is to HSC rather than
+on multi-task pretraining as such. When adaptation starts from a distant output
+such as the monocyte head, it has substantial room to remodel the prediction;
+when it starts from MPP, 
+the parent already occupies the target's regulatory neighbourhood, leaving little 
+structure left for scarce HSC labels to supply.
+
+\subsection{What limits it}
+The HSC-specific part of the signal is small: across test peaks, HSC $-$ MPP
+has variance \varDeltaHSCMPP, \fracDeltaOfHSCVar{} of the HSC variance, of which
+about \varDeltaReproducible{} is reproducible across donors. This is an upper
+bound on the HSC-specific signal available to learn, not a measurement of what
+causes the remaining error. In the fifth of test peaks where HSC is most open
+relative to MPP, every model, scratch included, under-predicts (mean bias
+\ebTopBiasScratchA{} to \ebTopBiasZSA{} in A at 100\%; Setting A and C details
+in Figure~\ref{fig:error-bins} in the appendix).
+
+\paragraph{Limitations.} We use one dataset, one main parent--child pair and
+one replication pair. Scarcity is in labelled peaks, not samples, and HSC and
+MPP samples share donors. Three seeds detect only differences of about
+\powAdaptTen{} to \powAdaptNinety{} MSE for adaptation (scratch: Appendix~\ref{sec:fullres}).
+The test chromosomes were reused across project phases. At 100\% no CNN has a
+real lead over the 6-mer ridge.
+
+One likely but untested limit on adaptation is the narrow margin separating
+HSCs from MPPs: the HSC $-$ MPP differences that reproduce across donors are a
+small fraction of accessibility variance, so little HSC-specific signal is
+available to learn, close to what three seeds can detect.
+
+\section{Conclusion, Future Work and Code}
+
+Reusing a parent cell type's sequence-to-accessibility model substantially
+reduces test error relative to a scratch CNN (tuned in B) when 1\% of training
+peaks are labelled, but adapting it on those labels yields no measurable
+improvement at 1\% in Settings A and C, and on CMP~$\to$~GMP the equivalence
+hypothesis for adaptation is \gmpHOneFinal{}, so we could not establish that
+this near-zero effect extends to that transition.
+
+Taken together, these patterns suggest that, in this dataset, data-efficient
+modeling of rare stem-cell populations works by substituting a label-rich
+lineage neighbour rather than genuinely transferring into scarce target states.
+Because MPP accessibility tracks HSC so closely, the pretrained parent captures
+much of the HSC signal, and the remaining HSC-specific variance is small,
+leaving little to learn from about \nPeaksOnePct{} labelled peaks.
+Consequently, the zero-shot parent and the adaptations built on it have the
+lowest test error at 1\% (zero-shot $-$ ridge \gapZSRidgeAOne{} to
+\gapZSRidgeCOne, real), which we attribute to the parent's broad regulatory
+prior rather than to stem-cell-specific features.
+
+Future work should test more parent--child pairs in the hematopoietic
+hierarchy to separate lineage correlation from transition-specific effects,
+use more than three seeds to resolve differences smaller than
+\powAdaptTen{} to \powAdaptNinety{} MSE, model donor-level rather than
+peak-level scarcity, use base-resolution read profiles with architectures such
+as ChromBPNet~\citep{pampari2024chrombpnet}, and evaluate on a test set
+untouched during development, to determine when sequence models can move
+beyond neighbour substitution to capture rare cell-state identity. Code is available at \url{https://github.com/chrisaperez/CS230-Final-Project}.
+
+\section{Contributions}
+Christopher Alexander Perez was the sole contributor for this project.
+
+\section{AI Disclosure}
+We used Claude Code throughout the project. It debugged the data pipeline,
+models, training and analysis scripts, ran and logged some of the
+experiments, and audited our code and results for bugs and data leakage. It
+also helped with literature search, brainstorming experiments, and explaining
+technical points in simpler, more familiar ways. It gave suggestions to
+shorten the manuscript to fit within the page limit. It offered
+competing readings of the results from our own, some of which were incorporated.
+The LLM also checked the whole report for overclaiming, and applied minimal
+wording changes (primarily to narrow the scope of our claims) to our title,
+Abstract, interpretation and Conclusion. The interpretation and conclusions
+are ours; their final wording includes these suggested changes.
+
+\section*{References}
+\renewcommand{\bibsection}{}   % the "References" heading is already typeset above
+\medskip
+{\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\appendix
+\section{Appendix}
+\label{sec:appendix}
+
+\subsection{Corrections to the milestone report}
+\label{sec:corrections}
+This report retracts four statements of our milestone report: (i) fine-tuning
+did not ``diverge'' at 1--3\% of the labels, nor did (d) have lower error than
+(b); a bug kept the pretrained multi-output head, so the evaluated HSC output
+had never been trained; (ii) the difference-score column used the wrong
+reference; (iii) the error bars of (d) were too narrow, because its three seeds
+shared one pretrained parent; (iv) the baselines were not undertrained: they
+overfit after about three epochs.
+
+\subsection{Full per-fraction results}
+\label{sec:fullres}
+Settings B, C and D were run at 1\%, 10\% and 100\% of the training peaks. Setting A was also run at 3\% and 30\%; those runs appear in Figure~\ref{fig:learning-curve}.
+
+For scale, predicting the training mean gives test MSE \mseTrainMean{}, and the measured MPP accessibility used as the HSC prediction (not a sequence model) gives \mseObsMPPasHSC{} ($r=\rObsMPPasHSC$). Early stopping kept the first epoch of fine-tuning in \epFirstA{} of \epRunsA{} runs in A, and in \epFirstB, \epFirstC{} and \epFirstD{} of \epRunsB{} in B, C and D. For untuned scratch, three seeds detect differences of about \powScratchMed{} MSE (median over comparisons; 90th percentile \powScratchNinety).
+
+\paragraph{Setting D.} With 4\,kb inputs the raw parent is poorly scaled
+(fitted slopes \slopeLMMin{} to \slopeLMMax), and against it (b) has lower
+error at 10\% and 100\% (\gapFtZSDTen, \gapFtZSDHundred, real). Against the
+label-matched recalibrated parent, (b) shows seed-consistent differences of
+\gapFtRecalLMDOne, \gapFtRecalLMDTen{} and \gapFtRecalLMDHundred{} at 1\%,
+10\% and 100\% (real; the 100\% reference is fitted on the 10\% subset) and
+(d) of \gapDresRecalLMDOne, \gapDresRecalLMDTen{} (real) and
+\gapDresRecalLMDHundred{} (NMD), all far below \strongGap; we draw no trend
+across fractions.
+
+\subsection{Validation-set mirror of Table 1}
+Table~\ref{tab:valmirror} repeats Table~\ref{tab:headline} on the validation chromosomes. A claim in the main text is made only where the seed rule computed on validation MSE agrees with the one on test. Test metrics were written by \testRunsOne, \testRunsTwo{} and \testRunsThree{} training runs in three earlier project phases, plus \testRunsFour{} code checks and \testRunsFive{} runs in the final week (the CMP $\to$ GMP replication, its smoke runs and reproduction checks); the replication analysis and its recalibration control also evaluated test labels once each.
+
+\begin{table}[h]
+  \caption{Validation-set mirror of Table~\ref{tab:headline}: validation MSE (chromosomes 9, 18) at the selected epoch, mean $\pm$ sd over 3 seeds, with the same layout and markers. For every trained model (scratch, probe, (d), (b)) the stopping epoch was chosen on this set, so these values are biased low; the tuned scratch of B ($^\dagger$) was also selected on it. The parent's epoch was chosen on the validation loss of the other 12 cell types, never on HSC labels, and the ridge penalty is chosen on validation. The recalibrated parent of D is fitted on training peaks, so its validation MSE is out of sample.}
+  \label{tab:valmirror}
+  \centering
+  \input{generated/table_valmirror.tex}
+\end{table}
+
+\subsection{Hyperparameters}
+\label{sec:hyper}
+Base CNN (A, B): four convolution blocks with kernel widths 19, 7, 5 and 3 and 128 channels, each with batch normalization, GELU and max-pooling, then global average pooling and a head with one hidden layer of 256 units. Dilated residual CNN (C, D): a width-21 stem convolution with 128 channels, six residual blocks with dilations 1, 2, 4, 8, 16 and 32, average pooling to 10 positions and the same head. The residual CNN of (d) is the base CNN with 64 channels. Shared by all settings: batch size 256, one-cycle schedule with 10\% warm-up, gradient-norm clipping at 1, reverse-complement augmentation, base learning rate $3\times10^{-4}$ (fine-tuning one tenth, probe and (d) one third), early stopping on validation MSE. Head dropout is 20\% (30\% in the residual CNN of (d)). Settings A and B: base CNN, at most 12 epochs, patience 5, no weight decay. Setting B, chosen on validation: the parent pretrains at nine times the base learning rate, the rate a seed-0 scratch check found best on HSC validation, so B's parent depends indirectly on HSC validation labels; scratch at three times the base rate with at least 2000 steps at 1\% and 3\%, the base rate at 10\% and 30\%, and nine times the base rate at 100\%. Setting C: dilated residual CNN, 1\,kb, weight decay $5\times10^{-2}$, at most 12 epochs, patience 5. Setting D: the same network on 4\,kb windows, weight decay $5\times10^{-2}$, at most 10 epochs, patience 4, and at 100\% an exponential moving average of the weights with a time constant of about 500 steps. The ridge penalty is chosen on validation. In Setting B the learning rates of (b) and (d) were also screened on validation and left unchanged, as was the rest of the recipe. The seed-inclusive interval is mean $\pm\, t\sqrt{\mathrm{sd}^2/3 + \mathrm{SE}^2}$ with Satterthwaite degrees of freedom, where SE comes from a bootstrap over 1\,Mb blocks of test peaks (2000 resamples).
+
+\subsection{Additional controls and explored choices}
+\label{sec:controls}
+In Setting A, giving scratch more training steps at 1\% changes its test error
+by \stepsGapTestOne{} $\pm$ \stepsGapTestOneSd, and freezing the parent's
+batch-normalization statistics in (d) changes it by \fbnGapTestOne{} $\pm$
+\fbnGapTestOneSd{} at 1\%. On validation (seed 0), the learning rate of (d)
+changed its error by at most \lrGapMaxAbsDres; for (b) a three times higher rate
+was worse at 1\% (\lrGapHiFtOne) and a three times lower one slightly better
+(\lrGapLoFtOne), so the defaults were kept. Table~\ref{tab:explored} lists these
+and the other explored choices. In a shuffled-label control, a model trained on
+permuted labels reaches test $r=\shuffleTestR$ at its selected epoch, inside the
+range of untrained networks (\untrainedNetRMin{} to \untrainedNetRMax) and below
+a GC and CpG composition baseline ($r=\compositionLinearR$); models trained on
+real labels reach $r=\rTrainedAllMin$ to \rTrainedAllMax{} at 100\%. Its pre-set
+pass criterion (a correlation within a narrow band around zero) did not suit a
+model whose stopping epoch is chosen on real validation labels and was replaced
+after we saw this result; the control used one shuffle seed. Holding out HSC
+donors (Setting A, 100\% labels, one seed for each of 6 splits, which are not
+independent), (d) $-$ zero-shot is \donorDresZS{} $\pm$ \donorDresZSSd{} and (b)
+$-$ zero-shot \donorFtZS{} $\pm$ \donorFtZSSd, and the ridge has lower error than
+the parent in \donorZSRidgeSame{} splits. These runs started from the standard
+parents, which had seen all donors' non-HSC libraries, including the held-out
+donors' MPP samples; this favours the zero-shot parent.
+
+\begin{table}[h]
+  \caption{Explored choices: validation MSE (chromosomes 9, 18) at the selected epoch, mean $\pm$ sd over the seeds listed; $^\dagger$single-seed rows. The stopping epoch is chosen on the same set, so values are biased low; compare rows only with each other. The learning rate in a row label is the base rate; (b) uses one tenth and (d) one third of it.}
+  \label{tab:explored}
+  \centering
+  \input{generated/table2_explored.tex}
+\end{table}
+
+\subsection{Error analysis}
+Figure~\ref{fig:error-bins} shows the error of each model relative to scratch at 100\% within quintiles of test peaks. In Setting A the parent-based models have higher error than scratch in the quintile where HSC is most open relative to MPP (top row, right end; zero-shot \ebTopZSGapA{} $\pm$ \ebTopZSGapASd); this is not seen in Setting C (zero-shot \ebTopZSGapC{} $\pm$ \ebTopZSGapCSd). We make no claim about the bottom row.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/fig3_error_bins.pdf}
+  \caption{Test MSE of each model minus that of the scratch CNN at 100\% labels, within quintiles of test peaks, in Setting A (left) and Setting C (right); each point is the mean over 3 seeds of the seed-paired difference, and error bars are the sd of the 3 differences, not a confidence interval. Top: quintiles of GC-corrected HSC $-$ MPP accessibility; bottom: quintiles of mean accessibility in the 12 other cell types. The ridge is one deterministic fit, so its bars show only the seed variation of scratch. Points are shifted sideways for legibility.}
+  \label{fig:error-bins}
+\end{figure}
+
+\subsection{Replication and parent identity}
+\label{sec:replication}
+The two hypotheses and a frozen analysis script were fixed before any GMP test number was read. The training runs wrote test metrics to disk as they finished, and their per-epoch GMP validation logs were available; one earlier multi-output run had also computed GMP test metrics as a by-product, which were never inspected or used. Under the original rule for H1, which used the block bootstrap alone, it would have been \gmpHOneBlockFinal; we changed the rule after analysing the HSC analogue and before any GMP test number was read. The four real cells (the probe at 10\% and 100\%, (d) and (b) at 100\%) share each seed's zero-shot predictions, so they are correlated, not four independent results. The small adaptation differences seen on HSC therefore did not replicate as equivalence on this pair. At 1\% the zero-shot $-$ ridge difference is \gmpGapZSRidgeOne{} (inconclusive; not pre-registered). An exploratory rescaling control is in Appendix~\ref{sec:recal}.
+\begin{table}[h]
+  \caption{Replication on CMP $\to$ GMP (Setting A recipe, test chromosomes 1, 8, 21, 3 seeds). Difference: test MSE of the first model minus the second, paired by seed (negative: the first is better); labelled peaks: percentage of GMP training peaks. Block CI: 95\% bootstrap over 1\,Mb blocks of test peaks; seed-incl.: seed-inclusive 95\% interval (Section~\ref{sec:methods}). No row labelled real reaches \strongGap. The first nine rows test H1 and zero-shot $-$ scratch at 1\% tests H2 (both pre-registered); the 10\% and 100\% scratch rows are not pre-registered. For the H1 rows the validation check asks whether the validation mean lies inside $\pm\nmdBand$. Validation errors of trained models are taken at the epoch chosen on validation, so they are biased low. Rows at one percentage share each seed's zero-shot predictions, so they are correlated.}
+  \label{tab:replication}
+  \centering
+  \input{generated/table3_replication.tex}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.55\linewidth]{figures/fig2_parent_identity.pdf}
+  \caption{Setting A (original recipe). Zero-shot test MSE on HSC of each output of the parent (one per cell type, HSC hidden during pretraining), against the measured correlation of that cell type with HSC on training peaks; mean $\pm$ sd over 3 seeds.}
+  \label{fig:parent-identity}
+\end{figure}
+
+\subsection{Recalibration control for the fresh pair}
+\label{sec:recal}
+This control is exploratory: we added it after the replication results and the zero-shot head's validation-fitted slopes were known, and it cannot change H1 or H2. The zero-shot CMP head is poorly scaled for GMP: a line fitted on validation peaks has slopes of \gmprRvalSlopeSeedZero, \gmprRvalSlopeSeedOne{} and \gmprRvalSlopeSeedTwo{} for seeds 0 to 2, so part of an adaptation difference might come from rescaling alone. For each seed and percentage we rescale the head as $a+b\,z$, fitting $a$ and $b$ on exactly the labelled GMP training peaks of the adapted run, and compare each adapted model with this rescaled head (Table~\ref{tab:recal}). Each difference of Table~\ref{tab:replication} splits exactly into (rescaled $-$ zero-shot) $+$ (adapted $-$ rescaled). Rescaling alone changes the zero-shot error very little: \gmprLmZsOne, \gmprLmZsTen{} and \gmprLmZsHundred{} at 1\%, 10\% and 100\%.
+
+For the probe at 10\% and 100\% the difference remains after rescaling: \gmprDecProbeTenTotal{} $=$ \gmprDecProbeTenTermLm{} $+$ (\gmprDecProbeTenTermAd) and \gmprDecProbeHundredTotal{} $=$ \gmprDecProbeHundredTermLm{} $+$ (\gmprDecProbeHundredTermAd); probe $-$ rescaled is real and confirmed on validation (intervals [\gmprGapProbeLmTenLo, \gmprGapProbeLmTenHi] and [\gmprGapProbeLmHundredLo, \gmprGapProbeLmHundredHi]). Against a reference rescaling fitted on all validation peaks, the probe differences are \gmprRvalProbeTen{} and \gmprRvalProbeHundred, negative on 3 of 3 seeds. The probe's advantage is therefore not accounted for by a two-parameter rescaling of the parent head; since the probe's trunk is frozen, this is a re-weighting of the parent's existing features, not new features. For (d) and (b) at 100\% the means barely move, \gmprDecDresHundredTotal{} $=$ \gmprDecDresHundredTermLm{} $+$ (\gmprDecDresHundredTermAd) and \gmprDecFtHundredTotal{} $=$ \gmprDecFtHundredTermLm{} $+$ (\gmprDecFtHundredTermAd), but both labels are now inconclusive because the uncertainty grew: for (d) the interval [\gmprGapDresLmHundredLo, \gmprGapDresLmHundredHi] reaches just above zero, and for (b) ([\gmprGapFtLmHundredLo, \gmprGapFtLmHundredHi]) the three seed differences are all negative but too spread out for the seed rule on test, while validation passes it. This does not show that rescaling reproduces the adaptation.
+
+Three caveats apply. The rescaling is fitted on training peaks, which the pretrained network was itself trained on (with the other cell types' labels); there it needs no shrinking (slopes \gmprLmSlopeSeedZeroHundred{} to \gmprLmSlopeSeedTwoTen), whereas new peaks do, so it may understate what rescaling can do on new peaks; this is why the validation-fitted reference is also given. At one percentage the three methods share the same rescaled head per seed, so their rows are correlated, and the 9 comparisons are uncorrected, so with 3 seeds a spurious real label is possible. Finally, the adapted runs chose their epoch on GMP validation labels, the label-matched rescaling used training labels only, and the reference used validation labels.
+
+\begin{table}[h]
+  \caption{Exploratory recalibration control for CMP $\to$ GMP (not pre-registered; added after the Table~\ref{tab:replication} results and the zero-shot head's validation-fitted slopes were known; it cannot change H1 or H2). recal.\ zero-shot: the zero-shot CMP head rescaled as $a+b\,z$, with $a,b$ fitted by least squares on exactly the labelled GMP training peaks of the adapted run (same seed and percentage). Columns as in Table~\ref{tab:replication}. The rescaling is fitted on peaks the pretrained network was itself trained on, so it may understate what rescaling could do on new peaks (Appendix~\ref{sec:recal}). Validation errors of the adapted runs are taken at their selected epoch and are biased low, which favours them in the validation columns. The three methods at one percentage share the same rescaled head per seed (correlated rows); the 9 comparisons are uncorrected.}
+  \label{tab:recal}
+  \centering
+  \input{generated/table_g13r.tex}
+\end{table}
+
+\subsection{Reproduction instructions}
+Every number in this report is produced by scripts from the saved run outputs and reaches the text only through generated macro files. Regenerating the result files reproduces the stored values to within \reproMaxNonRidge{} (ridge files within \reproMaxRidge), and retraining three runs changed their test MSE by \reproRcScratchOneTest, \reproRcDresOneTest{} and \reproRcScratchHundredTest.
+
+\end{document}

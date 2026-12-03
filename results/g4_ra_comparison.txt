@@ -1,0 +1,386 @@
+== t01_baselines.csv
+  method                 string   mismatches = 0
+  frac                   numeric  max|diff| = 0.000e+00
+  seed                   numeric  max|diff| = 0.000e+00
+  val_mse                numeric  max|diff| = 4.454e-08
+  val_r                  numeric  max|diff| = 5.889e-08
+  test_mse               numeric  max|diff| = 1.354e-08
+  test_r                 numeric  max|diff| = 1.799e-08
+  r_obs_ct_vs_hsc        numeric  max|diff| = 1.776e-15
+  n                      numeric  max|diff| = 0.000e+00
+  slope                  numeric  max|diff| = 2.265e-14
+  icpt                   numeric  max|diff| = 2.776e-15
+  alpha                  numeric  max|diff| = 0.000e+00
+  !! val_mse: max|diff| 4.454e-08 > tol
+  !! val_r: max|diff| 5.889e-08 > tol
+  !! test_mse: max|diff| 1.354e-08 > tol
+  !! test_r: max|diff| 1.799e-08 > tol
+  -> FAIL
+== t03_runs.csv
+  method                 string   mismatches = 0
+  variant                string   mismatches = 0
+  frac                   numeric  max|diff| = 0.000e+00
+  seed                   numeric  max|diff| = 0.000e+00
+  val_mse                numeric  max|diff| = 4.454e-08
+  test_mse               numeric  max|diff| = 1.354e-08
+  test_r                 numeric  max|diff| = 1.799e-08
+  best_ep                numeric  max|diff| = 0.000e+00
+  last_ep                numeric  max|diff| = 0.000e+00
+  run                    string   mismatches = 0
+  d_raw                  numeric  max|diff| = 3.538e-08
+  d_gc                   numeric  max|diff| = 3.585e-08
+  r_vs_parent            numeric  max|diff| = 2.887e-15
+  picked                 string   mismatches = 0
+  !! val_mse: max|diff| 4.454e-08 > tol
+  !! test_mse: max|diff| 1.354e-08 > tol
+  !! test_r: max|diff| 1.799e-08 > tol
+  !! d_raw: max|diff| 3.538e-08 > tol
+  !! d_gc: max|diff| 3.585e-08 > tol
+  -> FAIL
+== t03_donor.csv
+  split                  string   mismatches = 0
+  6-mer ridge            numeric  max|diff| = 9.867e-09
+  observed MPP, all donors (oracle) numeric  max|diff| = 6.245e-17
+  observed train-donor HSC (oracle) numeric  max|diff| = 6.245e-17
+  train mean             numeric  max|diff| = 1.110e-16
+  zero-shot parent       numeric  max|diff| = 2.220e-16
+  (a) scratch            numeric  max|diff| = 0.000e+00
+  (b) fine-tune          numeric  max|diff| = 0.000e+00
+  (d) residual           numeric  max|diff| = 0.000e+00
+  !! 6-mer ridge: max|diff| 9.867e-09 > tol
+  -> FAIL
+== t05_donor_baselines.csv
+  split                  string   mismatches = 0
+  method                 string   mismatches = 0
+  test_mse               numeric  max|diff| = 9.867e-09
+  test_r                 numeric  max|diff| = 1.687e-08
+  n_train_samples        numeric  max|diff| = 0.000e+00
+  n_test_samples         numeric  max|diff| = 0.000e+00
+  !! test_mse: max|diff| 9.867e-09 > tol
+  !! test_r: max|diff| 1.687e-08 > tol
+  -> FAIL
+== t07_error_bins.csv
+  bin_by                 string   mismatches = 0
+  bin                    numeric  max|diff| = 0.000e+00
+  lo                     numeric  max|diff| = 0.000e+00
+  hi                     numeric  max|diff| = 0.000e+00
+  seed                   numeric  max|diff| = 0.000e+00
+  model                  string   mismatches = 0
+  mse                    numeric  max|diff| = 6.787e-08
+  bias                   numeric  max|diff| = 3.729e-08
+  var_y                  numeric  max|diff| = 0.000e+00
+  mean_y                 numeric  max|diff| = 0.000e+00
+  !! mse: max|diff| 6.787e-08 > tol
+  !! bias: max|diff| 3.729e-08 > tol
+  -> FAIL
+== t09_base27.csv
+  method                 string   mismatches = 0
+  variant                string   mismatches = 0
+  frac                   numeric  max|diff| = 0.000e+00
+  seed                   numeric  max|diff| = 0.000e+00
+  val_mse                numeric  max|diff| = 1.110e-16
+  test_mse               numeric  max|diff| = 1.110e-16
+  test_r                 numeric  max|diff| = 2.220e-16
+  best_ep                numeric  max|diff| = 0.000e+00
+  last_ep                numeric  max|diff| = 0.000e+00
+  ema                    numeric  max|diff| = 0.000e+00
+  run                    string   mismatches = 0
+  d_gc                   numeric  max|diff| = 1.388e-16
+  r_vs_parent            numeric  max|diff| = 1.887e-15
+  -> PASS
+== t09_dres1k.csv
+  method                 string   mismatches = 0
+  variant                string   mismatches = 0
+  frac                   numeric  max|diff| = 0.000e+00
+  seed                   numeric  max|diff| = 0.000e+00
+  val_mse                numeric  max|diff| = 1.110e-16
+  test_mse               numeric  max|diff| = 1.110e-16
+  test_r                 numeric  max|diff| = 1.610e-15
+  best_ep                numeric  max|diff| = 0.000e+00
+  last_ep                numeric  max|diff| = 0.000e+00
+  ema                    numeric  max|diff| = 0.000e+00
+  run                    string   mismatches = 0
+  d_gc                   numeric  max|diff| = 2.082e-16
+  r_vs_parent            numeric  max|diff| = 2.109e-15
+  -> PASS
+== t09_ctx4k.csv
+  method                 string   mismatches = 0
+  variant                numeric  max|diff| = 0.000e+00
+  frac                   numeric  max|diff| = 0.000e+00
+  seed                   numeric  max|diff| = 0.000e+00
+  val_mse                numeric  max|diff| = 2.220e-16
+  test_mse               numeric  max|diff| = 1.110e-16
+  test_r                 numeric  max|diff| = 4.996e-16
+  best_ep                numeric  max|diff| = 0.000e+00
+  last_ep                numeric  max|diff| = 0.000e+00
+  ema                    numeric  max|diff| = 0.000e+00
+  run                    string   mismatches = 0
+  d_gc                   numeric  max|diff| = 1.388e-16
+  r_vs_parent            numeric  max|diff| = 3.775e-15
+  -> PASS
+== t10_bootstrap.csv
+  first                  string   mismatches = 0
+  second                 string   mismatches = 0
+  frac                   numeric  max|diff| = 0.000e+00
+  diff_mse               numeric  max|diff| = 0.000e+00
+  lo                     numeric  max|diff| = 0.000e+00
+  hi                     numeric  max|diff| = 0.000e+00
+  excludes_zero          numeric  max|diff| = 0.000e+00
+  -> PASS
+== t11_affine_parent.csv
+  which                  string   mismatches = 0
+  seed                   numeric  max|diff| = 0.000e+00
+  frac                   numeric  max|diff| = 0.000e+00
+  fit_on                 string   mismatches = 0
+  slope                  numeric  max|diff| = 5.329e-15
+  intercept              numeric  max|diff| = 7.772e-16
+  zero_shot              numeric  max|diff| = 1.110e-16
+  affine                 numeric  max|diff| = 7.772e-16
+  -> PASS
+== t03_paired.txt
+  not byte-identical (lines 143 vs 143)
+  !! text differs line 73:
+                                lrhi    0.01     0.6945±nan      0.339±nan     0.7236±nan     -0.0122±nan  1
+                                lrhi    0.01            NaN            NaN            NaN             NaN  1
+  !! text differs line 74:
+                                        1.00     0.6266±nan     0.4499±nan     0.6543±nan      0.0449±nan  1
+                                        1.00            NaN            NaN            NaN             NaN  1
+  !! text differs line 75:
+                                lrlo    0.01     0.7452±nan     0.2954±nan      0.774±nan     -0.0069±nan  1
+                                lrlo    0.01            NaN            NaN            NaN             NaN  1
+  !! text differs line 76:
+                                        1.00     0.6374±nan     0.4329±nan     0.6696±nan      0.0347±nan  1
+                                        1.00            NaN            NaN            NaN             NaN  1
+  !! text differs line 93:
+                                lrhi    0.01     0.6474±nan     0.4228±nan     0.6836±nan      0.0321±nan  1
+                                lrhi    0.01            NaN            NaN            NaN             NaN  1
+  !! text differs line 94:
+                                        1.00     0.6343±nan     0.4396±nan     0.6631±nan      0.0858±nan  1
+                                        1.00            NaN            NaN            NaN             NaN  1
+  !! text differs line 95:
+                                lrlo    0.01     0.6297±nan     0.4415±nan     0.6601±nan      0.0277±nan  1
+                                lrlo    0.01            NaN            NaN            NaN             NaN  1
+  !! text differs line 96:
+                                        1.00     0.6297±nan     0.4432±nan     0.6591±nan      0.0998±nan  1
+                                        1.00            NaN            NaN            NaN             NaN  1
+  !! text differs line 112:
+                                lrhi    0.01     0.6304±nan     0.4415±nan     0.6579±nan      0.0362±nan  1
+                                lrhi    0.01            NaN            NaN            NaN             NaN  1
+  !! text differs line 113:
+                                        1.00     0.6242±nan     0.4516±nan     0.6525±nan      0.1104±nan  1
+                                        1.00            NaN            NaN            NaN             NaN  1
+  !! text differs line 114:
+                                lrlo    0.01     0.6309±nan     0.4414±nan      0.658±nan      0.0367±nan  1
+                                lrlo    0.01            NaN            NaN            NaN             NaN  1
+  !! text differs line 115:
+                                        1.00     0.6265±nan     0.4474±nan     0.6526±nan      0.0882±nan  1
+                                        1.00            NaN            NaN            NaN             NaN  1
+  !! text differs line 127:
+     MPP-only parent, zero-shot tMPP    0.00  0.6386±0.0111  0.4406±0.0092  0.5989±0.0101         nan±nan  3
+     MPP-only parent, zero-shot tMPP    0.00  0.6386±0.0111  0.4406±0.0092  0.5989±0.0101             NaN  3
+  !! text differs line 133:
+     parent + affine (2 params)         0.01  0.6413±0.0106  0.4331±0.0108  0.6653±0.0098         nan±nan  3
+     parent + affine (2 params)         0.01  0.6413±0.0106  0.4331±0.0108  0.6653±0.0098             NaN  3
+  !! text differs line 134:
+                                        0.03    0.6414±0.01  0.4331±0.0108  0.6653±0.0092         nan±nan  3
+                                        0.03    0.6414±0.01  0.4331±0.0108  0.6653±0.0092             NaN  3
+  !! text differs line 135:
+                                        0.10  0.6408±0.0095  0.4331±0.0108  0.6645±0.0085         nan±nan  3
+                                        0.10  0.6408±0.0095  0.4331±0.0108  0.6645±0.0085             NaN  3
+  !! text differs line 136:
+                                        0.30    0.64±0.0089  0.4331±0.0108  0.6638±0.0081         nan±nan  3
+                                        0.30    0.64±0.0089  0.4331±0.0108  0.6638±0.0081             NaN  3
+  !! text differs line 137:
+                                        1.00  0.6396±0.0087  0.4331±0.0108  0.6633±0.0082         nan±nan  3
+                                        1.00  0.6396±0.0087  0.4331±0.0108  0.6633±0.0082             NaN  3
+  !! text differs line 138:
+     train mean                         0.01  0.7825±0.0005       -0.0±0.0  0.8097±0.0002         nan±nan  3
+     train mean                         0.01  0.7825±0.0005       -0.0±0.0  0.8097±0.0002             NaN  3
+  !! text differs line 139:
+                                        0.03  0.7828±0.0003       -0.0±0.0  0.8096±0.0001         nan±nan  3
+                                        0.03  0.7828±0.0003        0.0±0.0  0.8096±0.0001             NaN  3
+  !! text differs line 140:
+                                        0.10  0.7827±0.0001        0.0±0.0     0.8095±0.0         nan±nan  3
+                                        0.10  0.7827±0.0001        0.0±0.0     0.8095±0.0             NaN  3
+  !! text differs line 141:
+                                        0.30     0.7826±0.0        0.0±0.0     0.8096±0.0         nan±nan  3
+                                        0.30     0.7826±0.0        0.0±0.0     0.8096±0.0             NaN  3
+  !! text differs line 142:
+                                        1.00     0.7827±0.0       -0.0±0.0     0.8096±0.0         nan±nan  3
+                                        1.00     0.7827±0.0        0.0±0.0     0.8096±0.0             NaN  3
+  !! text differs line 143:
+     zero-shot parent                   0.00  0.6374±0.0072  0.4331±0.0108  0.6631±0.0053         nan±nan  3
+     zero-shot parent                   0.00  0.6374±0.0072  0.4331±0.0108  0.6631±0.0053             NaN  3
+  max numeric-token diff (formatted at <=4 decimals) = 0.000e+00
+  -> FAIL
+== t09_base27_paired.txt
+  not byte-identical (lines 49 vs 32)
+  -> FAIL (line count)
+== t09_dres1k_paired.txt
+  not byte-identical (lines 34 vs 29)
+  -> FAIL (line count)
+== t09_ctx4k_paired.txt
+  not byte-identical (lines 22 vs 24)
+  -> FAIL (line count)
+== t04_checks.json
+  numeric leaves compared: 64, non-numeric leaves: 23, max|diff| = 8.327e-16 at /parent_budget[2]/r_parent_vs_hsc
+  -> PASS
+== t01_preds/*.npy
+  ridge6_f0.01_s0.npy      (23556,) float32  max|diff| = 9.537e-07
+  ridge6_f0.01_s1.npy      (23556,) float32  max|diff| = 7.153e-07
+  ridge6_f0.01_s2.npy      (23556,) float32  max|diff| = 1.073e-06
+  ridge6_f0.03_s0.npy      (23556,) float32  max|diff| = 4.292e-06
+  ridge6_f0.03_s1.npy      (23556,) float32  max|diff| = 3.099e-06
+  ridge6_f0.03_s2.npy      (23556,) float32  max|diff| = 3.815e-06
+  ridge6_f0.1_s0.npy       (23556,) float32  max|diff| = 2.384e-06
+  ridge6_f0.1_s1.npy       (23556,) float32  max|diff| = 2.861e-06
+  ridge6_f0.1_s2.npy       (23556,) float32  max|diff| = 2.623e-06
+  ridge6_f0.3_s0.npy       (23556,) float32  max|diff| = 5.960e-06
+  ridge6_f0.3_s1.npy       (23556,) float32  max|diff| = 7.868e-06
+  ridge6_f0.3_s2.npy       (23556,) float32  max|diff| = 5.722e-06
+  ridge6_f1.0_s0.npy       (23556,) float32  max|diff| = 9.537e-06
+  ridge6_f1.0_s1.npy       (23556,) float32  max|diff| = 9.537e-06
+  ridge6_f1.0_s2.npy       (23556,) float32  max|diff| = 9.537e-06
+  -> FAIL
+
+SUMMARY (tolerance 1e-09); 'rows' = CSV rows / txt lines / JSON numeric leaves / npy files
+file                                 rows    max|diff|  verdict
+t01_baselines.csv                      82    5.889e-08  FAIL
+t03_runs.csv                          261    4.454e-08  FAIL
+t03_donor.csv                           6    9.867e-09  FAIL
+t05_donor_baselines.csv                32    1.687e-08  FAIL
+t07_error_bins.csv                    405    6.787e-08  FAIL
+t09_base27.csv                         54    1.887e-15  PASS
+t09_dres1k.csv                         45    2.109e-15  PASS
+t09_ctx4k.csv                          30    3.775e-15  PASS
+t10_bootstrap.csv                      45    0.000e+00  PASS
+t11_affine_parent.csv                  18    5.329e-15  PASS
+t03_paired.txt                        143    0.000e+00  FAIL
+t09_base27_paired.txt                  49          n/a  FAIL (line count)
+t09_dres1k_paired.txt                  34          n/a  FAIL (line count)
+t09_ctx4k_paired.txt                   22          n/a  FAIL (line count)
+t04_checks.json                        64    8.327e-16  PASS
+t01_preds/*.npy                        15    9.537e-06  FAIL
+
+MAX |diff| PER METHOD (and per method x variant); numeric cells of the CSV files; 'ridge' = key contains 'ridge'
+file                       level             key                                                                               rows  max|diff|  column
+t01_baselines.csv          method            6-mer ridge                                                                         15  5.889e-08  val_r
+t01_baselines.csv          method            observed MPP (oracle, not a sequence model)                                          1  6.661e-16  test_r
+t01_baselines.csv          method            parent + affine (2 params)                                                          15  2.265e-14  slope
+t01_baselines.csv          method            train mean                                                                          15  2.446e-16  val_r
+t01_baselines.csv          method            zero-shot head: B                                                                    3  3.331e-16  test_r
+t01_baselines.csv          method            zero-shot head: CD4+ T cell                                                          3  6.106e-16  test_r
+t01_baselines.csv          method            zero-shot head: CD8+ T cell                                                          3  4.996e-16  r_obs_ct_vs_hsc
+t01_baselines.csv          method            zero-shot head: CLP                                                                  3  4.441e-16  val_r
+t01_baselines.csv          method            zero-shot head: CMP                                                                  3  1.776e-15  r_obs_ct_vs_hsc
+t01_baselines.csv          method            zero-shot head: Ery                                                                  3  3.331e-16  test_r
+t01_baselines.csv          method            zero-shot head: GMP                                                                  3  6.661e-16  test_r
+t01_baselines.csv          method            zero-shot head: LMPP                                                                 3  1.554e-15  r_obs_ct_vs_hsc
+t01_baselines.csv          method            zero-shot head: MEP                                                                  3  9.437e-16  test_r
+t01_baselines.csv          method            zero-shot head: MPP                                                                  3  8.327e-16  test_r
+t01_baselines.csv          method            zero-shot head: Mono                                                                 3  2.776e-16  test_r
+t01_baselines.csv          method            zero-shot head: NK                                                                   3  6.661e-16  test_r
+t03_runs.csv               method            (a) scratch                                                                         88  2.554e-15  r_vs_parent
+t03_runs.csv               method            (a) scratch, tuned                                                                  15  1.332e-15  r_vs_parent
+t03_runs.csv               method            (b) fine-tune                                                                       43  2.109e-15  r_vs_parent
+t03_runs.csv               method            (d) residual                                                                        49  2.887e-15  r_vs_parent
+t03_runs.csv               method            6-mer ridge                                                                         15  4.454e-08  val_mse
+t03_runs.csv               method            MPP-only parent, zero-shot                                                           3  0.000e+00  -
+t03_runs.csv               method            linear probe                                                                        15  2.220e-15  r_vs_parent
+t03_runs.csv               method            parent + affine (2 params)                                                          15  2.331e-15  test_mse
+t03_runs.csv               method            train mean                                                                          15  2.220e-16  val_mse
+t03_runs.csv               method            zero-shot parent                                                                     3  8.327e-16  test_r
+t03_runs.csv               method x variant  (a) scratch | variant=                                                              15  2.554e-15  r_vs_parent
+t03_runs.csv               method x variant  (a) scratch | variant=dA                                                             3  1.332e-15  r_vs_parent
+t03_runs.csv               method x variant  (a) scratch | variant=dB                                                             3  1.332e-15  r_vs_parent
+t03_runs.csv               method x variant  (a) scratch | variant=lr27                                                          15  9.992e-16  r_vs_parent
+t03_runs.csv               method x variant  (a) scratch | variant=lr27ms                                                         9  1.776e-15  r_vs_parent
+t03_runs.csv               method x variant  (a) scratch | variant=lr9                                                           15  1.776e-15  r_vs_parent
+t03_runs.csv               method x variant  (a) scratch | variant=lr9ms                                                         12  1.887e-15  r_vs_parent
+t03_runs.csv               method x variant  (a) scratch | variant=lrhi                                                           2  9.992e-16  r_vs_parent
+t03_runs.csv               method x variant  (a) scratch | variant=lrlo                                                           2  1.221e-15  r_vs_parent
+t03_runs.csv               method x variant  (a) scratch | variant=ms                                                            12  1.110e-15  r_vs_parent
+t03_runs.csv               method x variant  (a) scratch, tuned | variant=                                                       15  1.332e-15  r_vs_parent
+t03_runs.csv               method x variant  (b) fine-tune | variant=                                                            15  1.443e-15  r_vs_parent
+t03_runs.csv               method x variant  (b) fine-tune | variant=dA                                                           3  2.109e-15  r_vs_parent
+t03_runs.csv               method x variant  (b) fine-tune | variant=dB                                                           3  7.772e-16  r_vs_parent
+t03_runs.csv               method x variant  (b) fine-tune | variant=lrhi                                                         2  1.776e-15  r_vs_parent
+t03_runs.csv               method x variant  (b) fine-tune | variant=lrlo                                                         2  1.110e-15  r_vs_parent
+t03_runs.csv               method x variant  (b) fine-tune | variant=ms                                                           6  1.221e-15  r_vs_parent
+t03_runs.csv               method x variant  (b) fine-tune | variant=pCMP                                                         6  1.776e-15  r_vs_parent
+t03_runs.csv               method x variant  (b) fine-tune | variant=pMono                                                        6  1.665e-15  r_vs_parent
+t03_runs.csv               method x variant  (d) residual | variant=                                                             15  1.887e-15  r_vs_parent
+t03_runs.csv               method x variant  (d) residual | variant=dA                                                            3  1.221e-15  r_vs_parent
+t03_runs.csv               method x variant  (d) residual | variant=dB                                                            3  1.443e-15  r_vs_parent
+t03_runs.csv               method x variant  (d) residual | variant=fbn                                                           6  2.331e-15  r_vs_parent
+t03_runs.csv               method x variant  (d) residual | variant=lrhi                                                          2  1.110e-15  r_vs_parent
+t03_runs.csv               method x variant  (d) residual | variant=lrlo                                                          2  1.221e-15  r_vs_parent
+t03_runs.csv               method x variant  (d) residual | variant=ms                                                            6  1.554e-15  r_vs_parent
+t03_runs.csv               method x variant  (d) residual | variant=pCMP                                                          6  2.887e-15  r_vs_parent
+t03_runs.csv               method x variant  (d) residual | variant=pMono                                                         6  1.221e-15  r_vs_parent
+t03_runs.csv               method x variant  6-mer ridge | variant=                                                              15  4.454e-08  val_mse
+t03_runs.csv               method x variant  MPP-only parent, zero-shot | variant=tMPP                                            3  0.000e+00  -
+t03_runs.csv               method x variant  linear probe | variant=                                                             15  2.220e-15  r_vs_parent
+t03_runs.csv               method x variant  parent + affine (2 params) | variant=                                               15  2.331e-15  test_mse
+t03_runs.csv               method x variant  train mean | variant=                                                               15  2.220e-16  val_mse
+t03_runs.csv               method x variant  zero-shot parent | variant=                                                          3  8.327e-16  test_r
+t05_donor_baselines.csv    method            6-mer ridge                                                                          6  1.687e-08  test_r
+t05_donor_baselines.csv    method            6-mer ridge trained on HSC (100%)                                                    1  8.130e-09  test_r
+t05_donor_baselines.csv    method            6-mer ridge trained on MPP, zero-shot                                                1  2.101e-09  test_mse
+t05_donor_baselines.csv    method            observed MPP, all donors (oracle)                                                    6  1.554e-15  test_r
+t05_donor_baselines.csv    method            observed train-donor HSC (oracle)                                                    6  7.772e-16  test_r
+t05_donor_baselines.csv    method            train mean                                                                           6  2.143e-16  test_r
+t05_donor_baselines.csv    method            zero-shot parent                                                                     6  6.661e-16  test_r
+t07_error_bins.csv         method            (a) scratch 1%                                                                      45  0.000e+00  -
+t07_error_bins.csv         method            (a) scratch 100%                                                                    45  0.000e+00  -
+t07_error_bins.csv         method            (b) fine-tune 1%                                                                    45  0.000e+00  -
+t07_error_bins.csv         method            (b) fine-tune 100%                                                                  45  0.000e+00  -
+t07_error_bins.csv         method            (d) residual 1%                                                                     45  0.000e+00  -
+t07_error_bins.csv         method            (d) residual 100%                                                                   45  0.000e+00  -
+t07_error_bins.csv         method            6-mer ridge 1%                                                                      45  1.955e-08  bias
+t07_error_bins.csv         method            6-mer ridge 100%                                                                    45  6.787e-08  mse
+t07_error_bins.csv         method            zero-shot parent                                                                    45  0.000e+00  -
+t09_base27.csv             method            (a) scratch                                                                         24  1.554e-15  r_vs_parent
+t09_base27.csv             method            (b) fine-tune                                                                        9  1.776e-15  r_vs_parent
+t09_base27.csv             method            (d) residual                                                                         9  1.887e-15  r_vs_parent
+t09_base27.csv             method            linear probe                                                                         9  1.665e-15  r_vs_parent
+t09_base27.csv             method            zero-shot parent                                                                     3  2.220e-16  test_r
+t09_base27.csv             method x variant  (a) scratch | variant=                                                              15  1.554e-15  r_vs_parent
+t09_base27.csv             method x variant  (a) scratch | variant=ms                                                             9  5.551e-16  r_vs_parent
+t09_base27.csv             method x variant  (b) fine-tune | variant=                                                             9  1.776e-15  r_vs_parent
+t09_base27.csv             method x variant  (d) residual | variant=                                                              9  1.887e-15  r_vs_parent
+t09_base27.csv             method x variant  linear probe | variant=                                                              9  1.665e-15  r_vs_parent
+t09_base27.csv             method x variant  zero-shot parent | variant=                                                          3  2.220e-16  test_r
+t09_dres1k.csv             method            (a) scratch                                                                         15  1.554e-15  r_vs_parent
+t09_dres1k.csv             method            (b) fine-tune                                                                        9  1.665e-15  r_vs_parent
+t09_dres1k.csv             method            (d) residual                                                                         9  2.109e-15  r_vs_parent
+t09_dres1k.csv             method            linear probe                                                                         9  1.554e-15  r_vs_parent
+t09_dres1k.csv             method            zero-shot parent                                                                     3  1.610e-15  test_r
+t09_dres1k.csv             method x variant  (a) scratch | variant=                                                               9  1.554e-15  r_vs_parent
+t09_dres1k.csv             method x variant  (a) scratch | variant=ms                                                             6  1.221e-15  r_vs_parent
+t09_dres1k.csv             method x variant  (b) fine-tune | variant=                                                             9  1.665e-15  r_vs_parent
+t09_dres1k.csv             method x variant  (d) residual | variant=                                                              9  2.109e-15  r_vs_parent
+t09_dres1k.csv             method x variant  linear probe | variant=                                                              9  1.554e-15  r_vs_parent
+t09_dres1k.csv             method x variant  zero-shot parent | variant=                                                          3  1.610e-15  test_r
+t09_ctx4k.csv              method            (a) scratch                                                                          9  2.665e-15  r_vs_parent
+t09_ctx4k.csv              method            (b) fine-tune                                                                        9  1.887e-15  r_vs_parent
+t09_ctx4k.csv              method            (d) residual                                                                         9  3.775e-15  r_vs_parent
+t09_ctx4k.csv              method            zero-shot parent                                                                     3  4.996e-16  test_r
+t09_ctx4k.csv              method x variant  (a) scratch | variant=                                                               9  2.665e-15  r_vs_parent
+t09_ctx4k.csv              method x variant  (b) fine-tune | variant=                                                             9  1.887e-15  r_vs_parent
+t09_ctx4k.csv              method x variant  (d) residual | variant=                                                              9  3.775e-15  r_vs_parent
+t09_ctx4k.csv              method x variant  zero-shot parent | variant=                                                          3  4.996e-16  test_r
+t10_bootstrap.csv          method            (a) scratch | 6-mer ridge                                                            5  0.000e+00  -
+t10_bootstrap.csv          method            (a) scratch, tuned | 6-mer ridge                                                     5  0.000e+00  -
+t10_bootstrap.csv          method            (b) fine-tune | (d) residual                                                         5  0.000e+00  -
+t10_bootstrap.csv          method            (b) fine-tune | zero-shot parent                                                     5  0.000e+00  -
+t10_bootstrap.csv          method            (d) residual | zero-shot parent                                                      5  0.000e+00  -
+t10_bootstrap.csv          method            linear probe | zero-shot parent                                                      5  0.000e+00  -
+t10_bootstrap.csv          method            zero-shot parent | (a) scratch                                                       5  0.000e+00  -
+t10_bootstrap.csv          method            zero-shot parent | (a) scratch, tuned                                                5  0.000e+00  -
+t10_bootstrap.csv          method            zero-shot parent | 6-mer ridge                                                       5  0.000e+00  -
+t11_affine_parent.csv      method            ctx4k                                                                                9  5.329e-15  slope
+t11_affine_parent.csv      method            dres1k                                                                               9  3.997e-15  slope
+non-ridge     : 106 groups, max|diff| = 2.265e-14  (t01_baselines.csv / parent + affine (2 params) / slope)
+ridge-related : 11 groups, max|diff| = 6.787e-08  (t07_error_bins.csv / 6-mer ridge 100% / mse)
+non-ridge groups all <= 1e-9: True

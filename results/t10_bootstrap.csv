@@ -1,0 +1,46 @@
+first,second,frac,diff_mse,lo,hi,excludes_zero
+(d) residual,zero-shot parent,0.01,-0.0016,-0.0034,0.0003,False
+(d) residual,zero-shot parent,0.03,-0.0019,-0.0036,-0.0002,True
+(d) residual,zero-shot parent,0.1,-0.001,-0.0048,0.0031,False
+(d) residual,zero-shot parent,0.3,-0.002,-0.0048,0.0008,False
+(d) residual,zero-shot parent,1.0,-0.0059,-0.0085,-0.0033,True
+(b) fine-tune,zero-shot parent,0.01,-0.0013,-0.0029,0.0004,False
+(b) fine-tune,zero-shot parent,0.03,-0.0012,-0.004,0.0018,False
+(b) fine-tune,zero-shot parent,0.1,-0.0025,-0.0038,-0.0012,True
+(b) fine-tune,zero-shot parent,0.3,0.0009,-0.0026,0.0044,False
+(b) fine-tune,zero-shot parent,1.0,-0.0009,-0.0036,0.0019,False
+linear probe,zero-shot parent,0.01,-0.001,-0.0026,0.0009,False
+linear probe,zero-shot parent,0.03,-0.0008,-0.0031,0.0018,False
+linear probe,zero-shot parent,0.1,-0.0009,-0.0032,0.0015,False
+linear probe,zero-shot parent,0.3,-0.0004,-0.0029,0.0024,False
+linear probe,zero-shot parent,1.0,-0.0002,-0.0031,0.003,False
+(b) fine-tune,(d) residual,0.01,0.0003,-0.0001,0.0007,False
+(b) fine-tune,(d) residual,0.03,0.0007,-0.0007,0.0022,False
+(b) fine-tune,(d) residual,0.1,-0.0015,-0.0051,0.0019,False
+(b) fine-tune,(d) residual,0.3,0.0029,0.0015,0.0044,True
+(b) fine-tune,(d) residual,1.0,0.005,0.0038,0.0062,True
+zero-shot parent,(a) scratch,0.01,-0.0727,-0.0816,-0.0645,True
+zero-shot parent,(a) scratch,0.03,-0.0738,-0.0805,-0.0675,True
+zero-shot parent,(a) scratch,0.1,-0.0423,-0.047,-0.0375,True
+zero-shot parent,(a) scratch,0.3,-0.0286,-0.0343,-0.023,True
+zero-shot parent,(a) scratch,1.0,-0.0002,-0.0053,0.0047,False
+zero-shot parent,"(a) scratch, tuned",0.01,-0.0602,-0.0651,-0.0555,True
+zero-shot parent,"(a) scratch, tuned",0.03,-0.0699,-0.0762,-0.0639,True
+zero-shot parent,"(a) scratch, tuned",0.1,-0.0423,-0.047,-0.0375,True
+zero-shot parent,"(a) scratch, tuned",0.3,-0.0286,-0.0343,-0.023,True
+zero-shot parent,"(a) scratch, tuned",1.0,0.0228,0.0176,0.0276,True
+zero-shot parent,6-mer ridge,0.01,-0.0275,-0.0334,-0.022,True
+zero-shot parent,6-mer ridge,0.03,-0.0109,-0.0175,-0.0046,True
+zero-shot parent,6-mer ridge,0.1,0.007,0.001,0.0127,True
+zero-shot parent,6-mer ridge,0.3,0.0204,0.0137,0.0267,True
+zero-shot parent,6-mer ridge,1.0,0.0281,0.0211,0.0351,True
+(a) scratch,6-mer ridge,0.01,0.0452,0.0403,0.0503,True
+(a) scratch,6-mer ridge,0.03,0.0628,0.0575,0.0687,True
+(a) scratch,6-mer ridge,0.1,0.0492,0.0421,0.0563,True
+(a) scratch,6-mer ridge,0.3,0.0489,0.0438,0.0543,True
+(a) scratch,6-mer ridge,1.0,0.0284,0.022,0.0345,True
+"(a) scratch, tuned",6-mer ridge,0.01,0.0327,0.0287,0.0366,True
+"(a) scratch, tuned",6-mer ridge,0.03,0.059,0.0544,0.0635,True
+"(a) scratch, tuned",6-mer ridge,0.1,0.0492,0.0421,0.0563,True
+"(a) scratch, tuned",6-mer ridge,0.3,0.0489,0.0438,0.0543,True
+"(a) scratch, tuned",6-mer ridge,1.0,0.0053,-0.0019,0.0125,False

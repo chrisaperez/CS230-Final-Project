@@ -1,0 +1,138 @@
+setting,frac,comparison,n_seeds,mean_diff,sd_diff,seed_signs,seed_rule,ci_lo,ci_hi,se_block,df,si_lo,si_hi,label,beats_ok,label_v1,beats_ok_v1,label_changed
+A,0.01,linear probe - zero-shot parent,3,-0.000952,0.001906,2/3 neg,noise,-0.002632,0.000868,0.000899,5.559,-0.004497,0.002592,no measurable difference,False,no measurable difference,False,
+A,0.03,linear probe - zero-shot parent,3,-0.000778,0.002435,2/3 neg,noise,-0.003136,0.001761,0.001254,6.452,-0.005311,0.003755,no measurable difference,False,no measurable difference,False,
+A,0.1,linear probe - zero-shot parent,3,-0.000924,0.002224,2/3 neg,noise,-0.003229,0.001538,0.001229,7.343,-0.005088,0.00324,no measurable difference,False,no measurable difference,False,
+A,0.3,linear probe - zero-shot parent,3,-0.000352,0.002738,2/3 pos,noise,-0.00288,0.002401,0.001368,6.116,-0.005445,0.00474,no measurable difference,False,no measurable difference,False,
+A,1.0,linear probe - zero-shot parent,3,-0.000181,0.002955,2/3 pos,noise,-0.00308,0.002957,0.001547,6.647,-0.005686,0.005325,no measurable difference,False,no measurable difference,False,
+A,0.01,(d) residual - zero-shot parent,3,-0.001632,0.002104,2/3 neg,noise,-0.003435,0.000328,0.000962,5.291,-0.00555,0.002287,no measurable difference,False,no measurable difference,False,
+A,0.03,(d) residual - zero-shot parent,3,-0.001938,0.002047,3/3 neg,noise,-0.003562,-0.000185,0.000857,4.659,-0.005775,0.0019,no measurable difference,False,no measurable difference,False,
+A,0.1,(d) residual - zero-shot parent,3,-0.001,0.001754,2/3 neg,noise,-0.004846,0.003148,0.002039,51.021,-0.00557,0.00357,no measurable difference,False,no measurable difference,False,
+A,0.3,(d) residual - zero-shot parent,3,-0.002008,0.005036,2/3 neg,noise,-0.004789,0.000829,0.00145,3.118,-0.012129,0.008114,inconclusive,False,no measurable difference,False,no measurable difference -> inconclusive
+A,1.0,(d) residual - zero-shot parent,3,-0.005902,0.00469,3/3 neg,noise,-0.008514,-0.003338,0.001337,3.093,-0.015351,0.003548,inconclusive,False,no measurable difference,False,no measurable difference -> inconclusive
+A,0.01,(b) fine-tune - zero-shot parent,3,-0.001347,0.002817,2/3 neg,noise,-0.002933,0.000409,0.000847,3.233,-0.006953,0.004259,no measurable difference,False,no measurable difference,False,
+A,0.03,(b) fine-tune - zero-shot parent,3,-0.001229,0.002627,2/3 pos,noise,-0.004028,0.001797,0.001476,7.586,-0.006156,0.003698,no measurable difference,False,no measurable difference,False,
+A,0.1,(b) fine-tune - zero-shot parent,3,-0.002499,0.00299,3/3 neg,noise,-0.003828,-0.001166,0.000691,2.691,-0.008819,0.003821,no measurable difference,False,no measurable difference,False,
+A,0.3,(b) fine-tune - zero-shot parent,3,0.000938,0.003333,2/3 pos,noise,-0.002583,0.004443,0.001814,7.132,-0.005292,0.007167,no measurable difference,False,no measurable difference,False,
+A,1.0,(b) fine-tune - zero-shot parent,3,-0.000927,0.00537,2/3 pos,noise,-0.003642,0.001854,0.00142,2.927,-0.011935,0.010082,inconclusive,False,no measurable difference,False,no measurable difference -> inconclusive
+A,0.01,zero-shot parent - (a) scratch,3,-0.072712,0.016546,3/3 neg,real,-0.08165,-0.064462,0.004286,2.886,-0.106788,-0.038637,real,True,real,True,
+A,0.03,zero-shot parent - (a) scratch,3,-0.073758,0.009717,3/3 neg,real,-0.080468,-0.067531,0.003365,3.698,-0.092522,-0.054995,real,True,real,True,
+A,0.1,zero-shot parent - (a) scratch,3,-0.042286,0.013794,3/3 neg,real,-0.046985,-0.037529,0.00243,2.39,-0.073057,-0.011514,real,True,real,True,
+A,0.3,zero-shot parent - (a) scratch,3,-0.02855,0.011711,3/3 neg,real,-0.034321,-0.023006,0.002855,2.777,-0.053006,-0.004095,real,False,real,False,
+A,1.0,zero-shot parent - (a) scratch,3,-0.000211,0.010029,2/3 neg,noise,-0.005273,0.0047,0.002541,2.845,-0.020971,0.020548,inconclusive,False,no measurable difference,False,no measurable difference -> inconclusive
+A,0.01,"zero-shot parent - (a) scratch, tuned",3,-0.060204,0.009077,3/3 neg,real,-0.065082,-0.055484,0.002532,3.043,-0.078579,-0.041829,real,True,real,True,
+A,0.03,"zero-shot parent - (a) scratch, tuned",3,-0.069871,0.001317,3/3 neg,real,-0.076242,-0.063878,0.00317,675.416,-0.076272,-0.063471,real,True,real,True,
+A,0.1,"zero-shot parent - (a) scratch, tuned",3,-0.042286,0.013794,3/3 neg,real,-0.046985,-0.037529,0.00243,2.39,-0.073057,-0.011514,real,True,real,True,
+A,0.3,"zero-shot parent - (a) scratch, tuned",3,-0.02855,0.011711,3/3 neg,real,-0.034321,-0.023006,0.002855,2.777,-0.053006,-0.004095,real,False,real,False,
+A,1.0,"zero-shot parent - (a) scratch, tuned",3,0.022811,0.006104,3/3 pos,real,0.017559,0.027645,0.002546,4.632,0.011364,0.034259,real,False,real,False,
+A,0.01,zero-shot parent - 6-mer ridge,3,-0.02753,0.011369,3/3 neg,real,-0.033426,-0.022038,0.002924,2.872,-0.050984,-0.004076,real,False,real,False,
+A,0.03,zero-shot parent - 6-mer ridge,3,-0.010914,0.007545,3/3 neg,noise,-0.017543,-0.004637,0.003285,4.923,-0.025007,0.003178,inconclusive,False,inconclusive,False,
+A,0.1,zero-shot parent - 6-mer ridge,3,0.006956,0.006275,3/3 pos,noise,0.000999,0.012675,0.003004,5.695,-0.004711,0.018624,inconclusive,False,inconclusive,False,
+A,0.3,zero-shot parent - 6-mer ridge,3,0.020367,0.006999,3/3 pos,real,0.01374,0.026748,0.003284,5.515,0.007349,0.033385,real,False,real,False,
+A,1.0,zero-shot parent - 6-mer ridge,3,0.028141,0.007222,3/3 pos,real,0.021105,0.035084,0.003562,5.983,0.014713,0.041569,real,False,real,False,
+A,0.01,(a) scratch - 6-mer ridge,3,0.045182,0.006497,3/3 pos,real,0.040303,0.050343,0.00255,4.275,0.032903,0.057462,real,True,real,True,
+A,0.03,(a) scratch - 6-mer ridge,3,0.062844,0.008644,3/3 pos,real,0.057507,0.068742,0.002836,3.5,0.045967,0.079721,real,True,real,True,
+A,0.1,(a) scratch - 6-mer ridge,3,0.049242,0.01085,3/3 pos,real,0.042072,0.056334,0.003624,3.563,0.028139,0.070346,real,True,real,True,
+A,0.3,(a) scratch - 6-mer ridge,3,0.048917,0.011818,3/3 pos,real,0.04378,0.054332,0.002735,2.694,0.023948,0.073886,real,True,real,True,
+A,1.0,(a) scratch - 6-mer ridge,3,0.028352,0.013043,3/3 pos,real,0.022002,0.034549,0.003173,2.773,0.001101,0.055603,real,False,real,False,
+A,0.01,"(a) scratch, tuned - 6-mer ridge",3,0.032674,0.008511,3/3 pos,real,0.028744,0.036619,0.001983,2.705,0.01472,0.050628,real,False,real,False,
+A,0.03,"(a) scratch, tuned - 6-mer ridge",3,0.058957,0.0087,3/3 pos,real,0.054441,0.063529,0.00236,2.98,0.04123,0.076684,real,True,real,True,
+A,0.1,"(a) scratch, tuned - 6-mer ridge",3,0.049242,0.01085,3/3 pos,real,0.042072,0.056334,0.003624,3.563,0.028139,0.070346,real,True,real,True,
+A,0.3,"(a) scratch, tuned - 6-mer ridge",3,0.048917,0.011818,3/3 pos,real,0.04378,0.054332,0.002735,2.694,0.023948,0.073886,real,True,real,True,
+A,1.0,"(a) scratch, tuned - 6-mer ridge",3,0.00533,0.013273,2/3 pos,noise,-0.001858,0.012483,0.003698,3.04,-0.021548,0.032208,inconclusive,False,inconclusive,False,
+A,0.01,(b) fine-tune - (d) residual,3,0.000284,0.001297,2/3 neg,noise,-0.000145,0.000704,0.000213,2.338,-0.002643,0.003211,no measurable difference,False,no measurable difference,False,
+A,0.03,(b) fine-tune - (d) residual,3,0.000709,0.001347,2/3 pos,noise,-0.000747,0.002202,0.000767,7.791,-0.001823,0.00324,no measurable difference,False,no measurable difference,False,
+A,0.1,(b) fine-tune - (d) residual,3,-0.001499,0.002278,2/3 neg,noise,-0.005098,0.001867,0.001765,15.697,-0.006173,0.003174,no measurable difference,False,no measurable difference,False,
+A,0.3,(b) fine-tune - (d) residual,3,0.002946,0.001989,3/3 pos,noise,0.001461,0.00439,0.000757,4.118,-0.000831,0.006723,no measurable difference,False,no measurable difference,False,
+A,1.0,(b) fine-tune - (d) residual,3,0.004975,0.000691,3/3 pos,real,0.003761,0.006244,0.000641,25.657,0.003422,0.006529,real,False,real,False,
+B,0.01,linear probe - zero-shot parent,3,-0.002333,0.002432,2/3 neg,noise,-0.002862,-0.001804,0.000264,2.144,-0.008103,0.003436,no measurable difference,False,no measurable difference,False,
+B,0.1,linear probe - zero-shot parent,3,-0.003868,0.003827,2/3 neg,noise,-0.004665,-0.003045,0.000413,2.142,-0.012949,0.005214,inconclusive,False,no measurable difference,False,no measurable difference -> inconclusive
+B,1.0,linear probe - zero-shot parent,3,-0.003943,0.006452,2/3 neg,noise,-0.005142,-0.002836,0.000586,2.1,-0.019448,0.011563,inconclusive,False,no measurable difference,False,no measurable difference -> inconclusive
+B,0.01,(d) residual - zero-shot parent,3,-0.00135,0.003689,2/3 neg,noise,-0.002318,-0.000349,0.000501,2.228,-0.009902,0.007201,no measurable difference,False,no measurable difference,False,
+B,0.1,(d) residual - zero-shot parent,3,-0.005419,0.004305,3/3 neg,noise,-0.006605,-0.004244,0.000584,2.227,-0.015399,0.004561,inconclusive,False,no measurable difference,False,no measurable difference -> inconclusive
+B,1.0,(d) residual - zero-shot parent,3,-0.007196,0.003048,3/3 neg,real,-0.008639,-0.005802,0.000723,2.733,-0.0136,-0.000793,real,False,real,False,
+B,0.01,(b) fine-tune - zero-shot parent,3,-0.00387,0.002867,3/3 neg,noise,-0.0047,-0.003062,0.000414,2.258,-0.010463,0.002723,inconclusive,False,no measurable difference,False,no measurable difference -> inconclusive
+B,0.1,(b) fine-tune - zero-shot parent,3,-0.007109,0.006488,3/3 neg,noise,-0.00854,-0.005711,0.000706,2.145,-0.022494,0.008277,inconclusive,False,no measurable difference,False,no measurable difference -> inconclusive
+B,1.0,(b) fine-tune - zero-shot parent,3,-0.00945,0.012091,2/3 neg,noise,-0.01116,-0.007801,0.000857,2.061,-0.038872,0.019973,inconclusive,False,inconclusive,False,
+B,0.01,zero-shot parent - (a) scratch,3,-0.141654,0.060888,3/3 neg,real,-0.148066,-0.135535,0.003212,2.034,-0.291161,0.007854,inconclusive,False,real,True,real -> inconclusive
+B,0.03,zero-shot parent - (a) scratch,3,-0.177211,0.091887,3/3 neg,noise,-0.188393,-0.166096,0.005568,2.044,-0.402025,0.047602,inconclusive,False,inconclusive,False,
+B,0.1,zero-shot parent - (a) scratch,3,-0.077878,0.011647,3/3 neg,real,-0.084442,-0.071407,0.003325,3.097,-0.101333,-0.054423,real,True,real,True,
+B,0.3,zero-shot parent - (a) scratch,3,-0.051266,0.057616,2/3 neg,noise,-0.055786,-0.046853,0.002258,2.018,-0.193471,0.09094,inconclusive,False,inconclusive,False,
+B,1.0,zero-shot parent - (a) scratch,3,0.006685,0.009794,2/3 pos,noise,0.00137,0.012031,0.002698,3.014,-0.013199,0.02657,inconclusive,False,inconclusive,False,
+B,0.01,"zero-shot parent - (a) scratch, tuned",3,-0.07633,0.020501,3/3 neg,real,-0.081737,-0.070984,0.002793,2.229,-0.123829,-0.028831,real,True,real,True,
+B,0.03,"zero-shot parent - (a) scratch, tuned",3,-0.085997,0.012107,3/3 neg,real,-0.090877,-0.081104,0.002548,2.567,-0.112104,-0.059891,real,True,real,True,
+B,0.1,"zero-shot parent - (a) scratch, tuned",3,-0.058412,0.02532,3/3 neg,real,-0.065202,-0.051242,0.003497,2.235,-0.116976,0.000152,inconclusive,False,real,True,real -> inconclusive
+B,0.3,"zero-shot parent - (a) scratch, tuned",3,-0.044676,0.023643,3/3 neg,noise,-0.04888,-0.040563,0.002081,2.094,-0.101602,0.012249,inconclusive,False,inconclusive,False,
+B,1.0,"zero-shot parent - (a) scratch, tuned",3,0.006685,0.009794,2/3 pos,noise,0.00137,0.012031,0.002698,3.014,-0.013199,0.02657,inconclusive,False,inconclusive,False,
+B,0.01,zero-shot parent - 6-mer ridge,3,-0.043656,0.018614,3/3 neg,real,-0.049306,-0.038408,0.002839,2.289,-0.086139,-0.001173,real,True,real,True,
+B,0.03,zero-shot parent - 6-mer ridge,3,-0.02704,0.016965,3/3 neg,noise,-0.032766,-0.021635,0.002804,2.341,-0.065288,0.011208,inconclusive,False,inconclusive,False,
+B,0.1,zero-shot parent - 6-mer ridge,3,-0.00917,0.015197,2/3 neg,noise,-0.014376,-0.004131,0.002603,2.367,-0.043232,0.024893,inconclusive,False,inconclusive,False,
+B,0.3,zero-shot parent - 6-mer ridge,3,0.004241,0.016159,2/3 neg,noise,-0.001358,0.009626,0.002757,2.365,-0.032003,0.040484,inconclusive,False,no measurable difference,False,no measurable difference -> inconclusive
+B,1.0,zero-shot parent - 6-mer ridge,3,0.012015,0.016418,3/3 pos,noise,0.005786,0.01791,0.003004,2.422,-0.024364,0.048394,inconclusive,False,inconclusive,False,
+B,0.01,(a) scratch - 6-mer ridge,3,0.097998,0.042784,3/3 pos,real,0.09338,0.102565,0.002418,2.039,-0.006881,0.202877,inconclusive,False,real,True,real -> inconclusive
+B,0.03,(a) scratch - 6-mer ridge,3,0.150171,0.108806,3/3 pos,noise,0.138884,0.161889,0.005804,2.034,-0.11693,0.417272,inconclusive,False,inconclusive,False,
+B,0.1,(a) scratch - 6-mer ridge,3,0.068709,0.004999,3/3 pos,real,0.062339,0.075358,0.003316,10.769,0.059007,0.07841,real,True,real,True,
+B,0.3,(a) scratch - 6-mer ridge,3,0.055506,0.044135,3/3 pos,noise,0.049791,0.061541,0.00303,2.057,-0.052024,0.163037,inconclusive,False,inconclusive,False,
+B,1.0,(a) scratch - 6-mer ridge,3,0.00533,0.013273,2/3 pos,noise,-0.001858,0.012483,0.003698,3.04,-0.021548,0.032208,inconclusive,False,inconclusive,False,
+B,0.01,"(a) scratch, tuned - 6-mer ridge",3,0.032674,0.008511,3/3 pos,real,0.028744,0.036619,0.001983,2.705,0.01472,0.050628,real,False,real,False,
+B,0.03,"(a) scratch, tuned - 6-mer ridge",3,0.058957,0.0087,3/3 pos,real,0.054441,0.063529,0.00236,2.98,0.04123,0.076684,real,True,real,True,
+B,0.1,"(a) scratch, tuned - 6-mer ridge",3,0.049242,0.01085,3/3 pos,real,0.042072,0.056334,0.003624,3.563,0.028139,0.070346,real,True,real,True,
+B,0.3,"(a) scratch, tuned - 6-mer ridge",3,0.048917,0.011818,3/3 pos,real,0.04378,0.054332,0.002735,2.694,0.023948,0.073886,real,True,real,True,
+B,1.0,"(a) scratch, tuned - 6-mer ridge",3,0.00533,0.013273,2/3 pos,noise,-0.001858,0.012483,0.003698,3.04,-0.021548,0.032208,inconclusive,False,inconclusive,False,
+B,0.01,(b) fine-tune - (d) residual,3,-0.00252,0.004126,2/3 neg,noise,-0.003595,-0.001515,0.000514,2.191,-0.012178,0.007139,inconclusive,False,no measurable difference,False,no measurable difference -> inconclusive
+B,0.1,(b) fine-tune - (d) residual,3,-0.001689,0.002825,2/3 neg,noise,-0.002483,-0.000947,0.00039,2.236,-0.008222,0.004844,no measurable difference,False,no measurable difference,False,
+B,1.0,(b) fine-tune - (d) residual,3,-0.002254,0.009326,2/3 pos,noise,-0.003686,-0.000815,0.000737,2.076,-0.024839,0.020332,inconclusive,False,no measurable difference,False,no measurable difference -> inconclusive
+C,0.01,linear probe - zero-shot parent,3,-0.001436,0.002163,2/3 neg,noise,-0.002079,-0.000731,0.000346,2.32,-0.006338,0.003465,no measurable difference,False,no measurable difference,False,
+C,0.1,linear probe - zero-shot parent,3,-0.001795,0.001921,2/3 neg,noise,-0.00287,-0.000644,0.000573,3.209,-0.005626,0.002036,no measurable difference,False,no measurable difference,False,
+C,1.0,linear probe - zero-shot parent,3,-0.003397,0.002171,3/3 neg,noise,-0.004733,-0.002052,0.000688,3.384,-0.007669,0.000874,no measurable difference,False,no measurable difference,False,
+C,0.01,(d) residual - zero-shot parent,3,-0.002506,0.003118,2/3 neg,noise,-0.003207,-0.001778,0.000375,2.177,-0.00983,0.004819,no measurable difference,False,no measurable difference,False,
+C,0.1,(d) residual - zero-shot parent,3,-0.003115,0.000773,3/3 neg,real,-0.004727,-0.001447,0.000855,43.725,-0.005059,-0.001171,real,False,real,False,
+C,1.0,(d) residual - zero-shot parent,3,-0.006096,0.005578,2/3 neg,noise,-0.007796,-0.00435,0.000887,2.315,-0.018747,0.006555,inconclusive,False,no measurable difference,False,no measurable difference -> inconclusive
+C,0.01,(b) fine-tune - zero-shot parent,3,-0.001606,0.00228,2/3 neg,noise,-0.003189,6.5e-05,0.000852,4.029,-0.005947,0.002735,no measurable difference,False,no measurable difference,False,
+C,0.1,(b) fine-tune - zero-shot parent,3,-0.003091,0.002187,3/3 neg,noise,-0.004487,-0.0017,0.000718,3.504,-0.00736,0.001179,no measurable difference,False,no measurable difference,False,
+C,1.0,(b) fine-tune - zero-shot parent,3,-0.004339,0.00103,3/3 neg,real,-0.006023,-0.002686,0.000853,18.693,-0.006517,-0.002161,real,False,real,False,
+C,0.01,zero-shot parent - (a) scratch,3,-0.083425,0.004489,3/3 neg,real,-0.091075,-0.076304,0.003811,19.991,-0.093039,-0.073811,real,True,real,True,
+C,0.1,zero-shot parent - (a) scratch,3,-0.042067,0.00742,3/3 neg,real,-0.046945,-0.037488,0.002442,3.511,-0.056544,-0.02759,real,True,real,True,
+C,1.0,zero-shot parent - (a) scratch,3,0.007941,0.003523,3/3 pos,real,0.003426,0.012345,0.002274,10.126,0.001154,0.014728,real,False,real,False,
+C,0.01,zero-shot parent - 6-mer ridge,3,-0.05077,0.004061,3/3 neg,real,-0.056635,-0.045158,0.002987,13.767,-0.058928,-0.042611,real,True,real,True,
+C,0.03,zero-shot parent - 6-mer ridge,3,-0.034154,0.001998,3/3 neg,real,-0.040169,-0.028555,0.002944,112.871,-0.040418,-0.02789,real,False,real,False,
+C,0.1,zero-shot parent - 6-mer ridge,3,-0.016283,0.001208,3/3 neg,real,-0.02182,-0.011167,0.002737,538.147,-0.021832,-0.010735,real,False,real,False,
+C,0.3,zero-shot parent - 6-mer ridge,3,-0.002873,0.001362,3/3 neg,real,-0.008504,0.002594,0.002855,401.966,-0.008694,0.002949,inconclusive,False,inconclusive,False,
+C,1.0,zero-shot parent - 6-mer ridge,3,0.004901,0.001489,3/3 pos,real,-0.001187,0.010824,0.003068,377.491,-0.001363,0.011166,inconclusive,False,inconclusive,False,
+C,0.01,(a) scratch - 6-mer ridge,3,0.032656,0.00836,3/3 pos,real,0.027719,0.037818,0.00259,3.318,0.01613,0.049182,real,False,real,False,
+C,0.1,(a) scratch - 6-mer ridge,3,0.025784,0.006218,3/3 pos,real,0.020775,0.030942,0.002606,4.664,0.014129,0.037439,real,False,real,False,
+C,1.0,(a) scratch - 6-mer ridge,3,-0.003039,0.002402,3/3 neg,noise,-0.009788,0.003578,0.003366,94.996,-0.010266,0.004187,inconclusive,False,no measurable difference,False,no measurable difference -> inconclusive
+C,0.01,(b) fine-tune - (d) residual,3,0.0009,0.001291,2/3 pos,noise,-0.000144,0.002023,0.000556,4.843,-0.001513,0.003313,no measurable difference,False,no measurable difference,False,
+C,0.1,(b) fine-tune - (d) residual,3,2.4e-05,0.002856,2/3 neg,noise,-0.001712,0.00164,0.000829,3.138,-0.005705,0.005753,no measurable difference,False,no measurable difference,False,
+C,1.0,(b) fine-tune - (d) residual,3,0.001757,0.004744,2/3 pos,noise,0.000153,0.003343,0.000826,2.38,-0.008847,0.01236,inconclusive,False,no measurable difference,False,no measurable difference -> inconclusive
+D,0.01,(d) residual - zero-shot parent,3,-0.015811,0.010133,3/3 neg,noise,-0.018564,-0.013008,0.001389,2.232,-0.039271,0.007649,inconclusive,False,inconclusive,False,
+D,0.1,(d) residual - zero-shot parent,3,-0.016248,0.01013,3/3 neg,noise,-0.018133,-0.014435,0.000951,2.107,-0.04054,0.008045,inconclusive,False,inconclusive,False,
+D,1.0,(d) residual - zero-shot parent,3,-0.018502,0.012267,3/3 neg,noise,-0.021115,-0.016053,0.00131,2.139,-0.047638,0.010634,inconclusive,False,inconclusive,False,
+D,0.01,(b) fine-tune - zero-shot parent,3,-0.017869,0.010906,3/3 neg,noise,-0.020867,-0.014875,0.001511,2.237,-0.043082,0.007345,inconclusive,False,inconclusive,False,
+D,0.1,(b) fine-tune - zero-shot parent,3,-0.025916,0.010596,3/3 neg,real,-0.029307,-0.022554,0.00173,2.333,-0.049851,-0.00198,real,False,real,False,
+D,1.0,(b) fine-tune - zero-shot parent,3,-0.037286,0.009901,3/3 neg,real,-0.041667,-0.032924,0.002224,2.651,-0.058342,-0.01623,real,False,real,False,
+D,0.01,(d) residual - recalibrated parent,3,-0.001738,0.001043,3/3 neg,noise,-0.003821,0.000333,0.001071,34.607,-0.004233,0.000756,no measurable difference,False,no measurable difference,False,
+D,0.1,(d) residual - recalibrated parent,3,-0.002175,0.000572,3/3 neg,real,-0.003613,-0.000782,0.000735,70.791,-0.003783,-0.000568,real,False,real,False,
+D,1.0,(d) residual - recalibrated parent,3,-0.00443,0.003188,3/3 neg,noise,-0.00625,-0.002649,0.000916,3.114,-0.01084,0.001981,inconclusive,False,no measurable difference,False,no measurable difference -> inconclusive
+D,0.01,(b) fine-tune - recalibrated parent,3,-0.003796,0.001329,3/3 neg,real,-0.005163,-0.002447,0.000699,6.709,-0.006273,-0.00132,real,False,real,False,
+D,0.1,(b) fine-tune - recalibrated parent,3,-0.011843,0.001024,3/3 neg,real,-0.013853,-0.009902,0.000999,29.663,-0.014214,-0.009472,real,False,real,False,
+D,1.0,(b) fine-tune - recalibrated parent,3,-0.023214,0.000352,3/3 neg,real,-0.026554,-0.020046,0.001656,9056.27,-0.026484,-0.019944,real,False,real,False,
+D,0.01,(d) residual - recalibrated parent (label-matched),3,-0.003215,0.000399,3/3 neg,real,-0.006069,-0.00038,0.001467,3449.441,-0.006128,-0.000303,real,False,real,False,new row
+D,0.1,(d) residual - recalibrated parent (label-matched),3,-0.00196,0.000155,3/3 neg,real,-0.003831,-0.000164,0.000939,24664.401,-0.003808,-0.000111,real,False,real,False,new row
+D,1.0,(d) residual - recalibrated parent (label-matched),3,-0.004214,0.002707,3/3 neg,noise,-0.006239,-0.002288,0.001007,4.007,-0.009372,0.000944,no measurable difference,False,no measurable difference,False,new row
+D,0.01,(b) fine-tune - recalibrated parent (label-matched),3,-0.005273,0.000732,3/3 neg,real,-0.006706,-0.003925,0.000718,30.129,-0.006974,-0.003572,real,False,real,False,new row
+D,0.1,(b) fine-tune - recalibrated parent (label-matched),3,-0.011628,0.000441,3/3 neg,real,-0.013501,-0.009833,0.000936,422.53,-0.013535,-0.00972,real,False,real,False,new row
+D,1.0,(b) fine-tune - recalibrated parent (label-matched),3,-0.022999,0.000319,3/3 neg,real,-0.026216,-0.019965,0.001605,11789.671,-0.026165,-0.019832,real,False,real,False,new row
+D,0.01,zero-shot parent - (a) scratch,3,-0.077396,0.014616,3/3 neg,real,-0.087103,-0.06752,0.005054,3.692,-0.105629,-0.049163,real,True,real,True,
+D,0.1,zero-shot parent - (a) scratch,3,-0.000946,0.005148,2/3 pos,noise,-0.004946,0.003201,0.002104,4.507,-0.010624,0.008732,inconclusive,False,no measurable difference,False,no measurable difference -> inconclusive
+D,1.0,zero-shot parent - (a) scratch,3,0.028278,0.025529,3/3 pos,noise,0.023315,0.033023,0.002531,2.12,-0.032709,0.089264,inconclusive,False,inconclusive,False,
+D,0.01,zero-shot parent - 6-mer ridge,3,-0.036834,0.00693,3/3 neg,real,-0.043784,-0.030122,0.00352,6.294,-0.049727,-0.02394,real,False,real,False,
+D,0.03,zero-shot parent - 6-mer ridge,3,-0.020218,0.010375,3/3 neg,noise,-0.02786,-0.013003,0.003781,3.911,-0.040063,-0.000373,inconclusive,False,inconclusive,False,
+D,0.1,zero-shot parent - 6-mer ridge,3,-0.002347,0.011679,2/3 neg,noise,-0.009107,0.004374,0.003549,3.262,-0.025532,0.020838,inconclusive,False,no measurable difference,False,no measurable difference -> inconclusive
+D,0.3,zero-shot parent - 6-mer ridge,3,0.011063,0.010895,3/3 pos,noise,0.003733,0.018294,0.003735,3.659,-0.010017,0.032143,inconclusive,False,inconclusive,False,
+D,1.0,zero-shot parent - 6-mer ridge,3,0.018837,0.01067,3/3 pos,noise,0.010984,0.026332,0.003905,3.931,-0.001555,0.03923,inconclusive,False,inconclusive,False,
+D,0.01,(a) scratch - 6-mer ridge,3,0.040562,0.007861,3/3 pos,real,0.030585,0.050405,0.005114,10.302,0.025389,0.055736,real,True,real,True,
+D,0.1,(a) scratch - 6-mer ridge,3,-0.001401,0.007294,2/3 neg,noise,-0.00882,0.00556,0.003709,6.306,-0.014973,0.01217,inconclusive,False,no measurable difference,False,no measurable difference -> inconclusive
+D,1.0,(a) scratch - 6-mer ridge,3,-0.00944,0.014922,2/3 neg,noise,-0.017099,-0.00184,0.003922,2.915,-0.040069,0.021188,inconclusive,False,inconclusive,False,
+D,0.01,(b) fine-tune - (d) residual,3,-0.002058,0.001129,3/3 neg,noise,-0.004302,0.00018,0.001146,33.423,-0.004738,0.000623,no measurable difference,False,no measurable difference,False,
+D,0.1,(b) fine-tune - (d) residual,3,-0.009668,0.000569,3/3 neg,real,-0.011822,-0.007456,0.001122,321.85,-0.011968,-0.007368,real,False,real,False,
+D,1.0,(b) fine-tune - (d) residual,3,-0.018784,0.002845,3/3 neg,real,-0.022153,-0.015387,0.001709,8.681,-0.024177,-0.013392,real,False,real,False,

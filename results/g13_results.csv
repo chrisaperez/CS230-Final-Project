@@ -1,0 +1,16 @@
+hypothesis,frac,comparison,n_seeds,mean_diff,sd_diff,seed_signs,seed_rule,ci_lo,ci_hi,se_block,df,si_lo,si_hi,label,label_block_ci,beats_ok,mean_diff_val,sd_val,seed_signs_val,seed_rule_val,agree
+H1,0.01,probe - zero-shot,3,-0.003876,0.003233,3/3 neg,noise,-0.005075,-0.002692,0.000616,2.459,-0.010988,0.003235,inconclusive,no measurable difference,False,-0.002402,0.002093,2/3 neg,noise,True
+H1,0.1,probe - zero-shot,3,-0.014185,0.003434,3/3 neg,real,-0.016457,-0.011804,0.001202,3.74,-0.020802,-0.007568,real,real,False,-0.010981,0.002489,3/3 neg,real,True
+H1,1.0,probe - zero-shot,3,-0.016059,0.003968,3/3 neg,real,-0.018562,-0.013425,0.001323,3.556,-0.02378,-0.008338,real,real,False,-0.012272,0.00309,3/3 neg,real,True
+H1,0.01,(d) - zero-shot,3,-0.005889,0.005672,2/3 neg,noise,-0.00771,-0.003908,0.001004,2.394,-0.01853,0.006753,inconclusive,no measurable difference,False,-0.003601,0.004819,2/3 neg,noise,True
+H1,0.1,(d) - zero-shot,3,-0.011099,0.006728,3/3 neg,noise,-0.013254,-0.008887,0.001126,2.351,-0.026235,0.004037,inconclusive,inconclusive,False,-0.009143,0.0053,3/3 neg,noise,True
+H1,1.0,(d) - zero-shot,3,-0.015805,0.006572,3/3 neg,real,-0.018759,-0.012666,0.001532,2.705,-0.029669,-0.001942,real,real,False,-0.013292,0.004944,3/3 neg,real,True
+H1,0.01,(b) - zero-shot,3,-0.008385,0.008286,3/3 neg,noise,-0.009982,-0.006638,0.000866,2.133,-0.0281,0.011331,inconclusive,no measurable difference,False,-0.006302,0.007486,3/3 neg,noise,True
+H1,0.1,(b) - zero-shot,3,-0.011924,0.007399,3/3 neg,noise,-0.01379,-0.009982,0.000962,2.208,-0.029162,0.005313,inconclusive,inconclusive,False,-0.011404,0.005548,3/3 neg,real,False
+H1,1.0,(b) - zero-shot,3,-0.013824,0.005668,3/3 neg,real,-0.016267,-0.011322,0.001267,2.644,-0.02589,-0.001758,real,real,False,-0.01237,0.00493,3/3 neg,real,True
+H2,0.01,zero-shot - scratch,3,-0.033496,0.003676,3/3 neg,real,-0.038564,-0.02861,0.002559,12.042,-0.040738,-0.026255,real,real,False,-0.032494,0.006511,3/3 neg,real,True
+extra,0.1,zero-shot - scratch,3,-0.044964,0.023877,3/3 neg,noise,-0.049095,-0.041032,0.00207,2.091,-0.102505,0.012576,inconclusive,inconclusive,False,-0.044343,0.021124,3/3 neg,real,False
+extra,1.0,zero-shot - scratch,3,0.010554,0.013919,2/3 pos,noise,0.007535,0.013315,0.001459,2.134,-0.022555,0.043664,inconclusive,inconclusive,False,0.009012,0.012111,2/3 pos,noise,True
+extra,0.01,zero-shot - ridge,3,-0.002415,0.000557,3/3 neg,real,-0.00711,0.002011,0.00233,5704.855,-0.007026,0.002196,inconclusive,inconclusive,False,-0.003789,0.001491,3/3 neg,real,True
+extra,0.1,zero-shot - ridge,3,0.025997,0.000431,3/3 pos,real,0.020991,0.030588,0.002475,19952.395,0.021121,0.030874,real,real,False,0.024702,0.003684,3/3 pos,real,True
+extra,1.0,zero-shot - ridge,3,0.044296,0.00198,3/3 pos,real,0.039096,0.049273,0.002544,70.831,0.038735,0.049856,real,real,True,0.041971,0.001877,3/3 pos,real,True

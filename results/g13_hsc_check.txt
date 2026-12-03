@@ -1,0 +1,22 @@
+Replication analysis in HSC check mode vs results/g5_bootstrap_v2.csv (setting A)
+
+probe - zero-shot       0.01 mean -0.0010 vs -0.0010 | block CI [-0.0026,+0.0009] vs [-0.0026,+0.0009] | seed-incl [-0.0045,+0.0026] vs [-0.0045,+0.0026] | label no measurable difference vs no measurable difference | max abs diff 0.00e+00
+probe - zero-shot       0.10 mean -0.0009 vs -0.0009 | block CI [-0.0032,+0.0015] vs [-0.0032,+0.0015] | seed-incl [-0.0051,+0.0032] vs [-0.0051,+0.0032] | label no measurable difference vs no measurable difference | max abs diff 0.00e+00
+probe - zero-shot       1.00 mean -0.0002 vs -0.0002 | block CI [-0.0031,+0.0030] vs [-0.0031,+0.0030] | seed-incl [-0.0057,+0.0053] vs [-0.0057,+0.0053] | label no measurable difference vs no measurable difference | max abs diff 0.00e+00
+(d) - zero-shot         0.01 mean -0.0016 vs -0.0016 | block CI [-0.0034,+0.0003] vs [-0.0034,+0.0003] | seed-incl [-0.0056,+0.0023] vs [-0.0056,+0.0023] | label no measurable difference vs no measurable difference | max abs diff 0.00e+00
+(d) - zero-shot         0.10 mean -0.0010 vs -0.0010 | block CI [-0.0048,+0.0031] vs [-0.0048,+0.0031] | seed-incl [-0.0056,+0.0036] vs [-0.0056,+0.0036] | label no measurable difference vs no measurable difference | max abs diff 0.00e+00
+(d) - zero-shot         1.00 mean -0.0059 vs -0.0059 | block CI [-0.0085,-0.0033] vs [-0.0085,-0.0033] | seed-incl [-0.0154,+0.0035] vs [-0.0154,+0.0035] | label inconclusive vs inconclusive | max abs diff 0.00e+00
+(b) - zero-shot         0.01 mean -0.0013 vs -0.0013 | block CI [-0.0029,+0.0004] vs [-0.0029,+0.0004] | seed-incl [-0.0070,+0.0043] vs [-0.0070,+0.0043] | label no measurable difference vs no measurable difference | max abs diff 1.00e-06
+(b) - zero-shot         0.10 mean -0.0025 vs -0.0025 | block CI [-0.0038,-0.0012] vs [-0.0038,-0.0012] | seed-incl [-0.0088,+0.0038] vs [-0.0088,+0.0038] | label no measurable difference vs no measurable difference | max abs diff 0.00e+00
+(b) - zero-shot         1.00 mean -0.0009 vs -0.0009 | block CI [-0.0036,+0.0019] vs [-0.0036,+0.0019] | seed-incl [-0.0119,+0.0101] vs [-0.0119,+0.0101] | label inconclusive vs inconclusive | max abs diff 0.00e+00
+zero-shot - scratch     0.01 mean -0.0727 vs -0.0727 | block CI [-0.0817,-0.0645] vs [-0.0817,-0.0645] | seed-incl [-0.1068,-0.0386] vs [-0.1068,-0.0386] | label real vs real | max abs diff 0.00e+00
+zero-shot - scratch     0.10 mean -0.0423 vs -0.0423 | block CI [-0.0470,-0.0375] vs [-0.0470,-0.0375] | seed-incl [-0.0731,-0.0115] vs [-0.0731,-0.0115] | label real vs real | max abs diff 0.00e+00
+zero-shot - scratch     1.00 mean -0.0002 vs -0.0002 | block CI [-0.0053,+0.0047] vs [-0.0053,+0.0047] | seed-incl [-0.0210,+0.0205] vs [-0.0210,+0.0205] | label inconclusive vs inconclusive | max abs diff 0.00e+00
+zero-shot - ridge       0.01 mean -0.0275 vs -0.0275 | block CI [-0.0334,-0.0220] vs [-0.0334,-0.0220] | seed-incl [-0.0510,-0.0041] vs [-0.0510,-0.0041] | label real vs real | max abs diff 0.00e+00
+zero-shot - ridge       0.10 mean +0.0070 vs +0.0070 | block CI [+0.0010,+0.0127] vs [+0.0010,+0.0127] | seed-incl [-0.0047,+0.0186] vs [-0.0047,+0.0186] | label inconclusive vs inconclusive | max abs diff 0.00e+00
+zero-shot - ridge       1.00 mean +0.0281 vs +0.0281 | block CI [+0.0211,+0.0351] vs [+0.0211,+0.0351] | seed-incl [+0.0147,+0.0416] vs [+0.0147,+0.0416] | label real vs real | max abs diff 0.00e+00
+
+max abs difference per column over all rows: mean_diff 0.00e+00, sd_diff 0.00e+00, ci_lo 0.00e+00, ci_hi 0.00e+00, si_lo 1.00e-06, si_hi 0.00e+00
+zero-shot test MSE (CPU inference) vs t03_runs.csv: s0 0.629985 vs 0.629985 (diff 4.8e-09), s1 0.644415 vs 0.644415 (diff 3.2e-09), s2 0.637765 vs 0.637765 (diff 1.9e-08)
+per-run: max |test MSE from test_preds.npy - metrics.json| = 2.22e-16; max |val MSE (selected epoch) - t03_runs.csv val_mse| = 0.00e+00
+ridge test MSE vs t01_baselines.csv: max abs diff 0.00e+00

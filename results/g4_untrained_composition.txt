@@ -1,0 +1,28 @@
+n train/val/test 125578 10138 23556
+va: r(GC,HSC)=0.1882  r(CpG,HSC)=0.3093  sd(HSC)=0.8997 var=0.8095
+te: r(GC,HSC)=0.1872  r(CpG,HSC)=0.3083  sd(HSC)=0.8843 var=0.7821
+GC lin fit on train, eval va: r=0.1882 mse=0.7810
+GC lin fit on train, eval te: r=0.1872 mse=0.7552
+GC+GC^2+CpG fit on train, eval va: r=0.3460 mse=0.7128
+GC+GC^2+CpG fit on train, eval te: r=0.3446 mse=0.6897
+
+shuffled labels, 100% of peaks (GPU): metrics.json test r=0.1590; recomputed r(pred,HSC)=0.1590 r(pred,GC)=0.2395 r(pred,CpG)=0.4822 partial r(pred,HSC|GC)=0.1197 sd(pred)=0.0557
+  selected epoch 0 val_sel=0.7942 val r=0.1889
+  reload check: max abs(pred - saved test_preds) = 5.96e-07
+  val (selected ckpt): r(pred,HSC)=0.1889 r(pred,GC)=0.3036 partial given GC=0.1408
+
+shuffled labels, 5% of peaks (CPU check): metrics.json test r=-0.0854; recomputed r(pred,HSC)=-0.0854 r(pred,GC)=-0.2596 r(pred,CpG)=-0.2572 partial r(pred,HSC|GC)=-0.0388 sd(pred)=0.0703
+  selected epoch 2 val_sel=0.8254 val r=-0.0896
+  reload check: max abs(pred - saved test_preds) = 1.19e-07
+  val (selected ckpt): r(pred,HSC)=-0.0896 r(pred,GC)=-0.2539 partial given GC=-0.0440
+
+random-init base nets (no training):
+  seed 0: val r=0.1039 test r=0.1094 r(pred,GC test)=0.3015
+  seed 1: val r=-0.0746 test r=-0.0737 r(pred,GC test)=-0.3375
+  seed 2: val r=-0.0299 test r=-0.0464 r(pred,GC test)=-0.1414
+  seed 3: val r=0.1407 test r=0.1428 r(pred,GC test)=0.8090
+  seed 4: val r=-0.1503 test r=-0.1357 r(pred,GC test)=-0.5916
+  seed 5: val r=0.1515 test r=0.1580 r(pred,GC test)=0.7330
+  seed 6: val r=0.1627 test r=0.1526 r(pred,GC test)=0.8749
+  seed 7: val r=0.1968 test r=0.1950 r(pred,GC test)=0.8653
+  abs test r mean=0.1267 max=0.1950; corr(val r, test r) over seeds=0.9972

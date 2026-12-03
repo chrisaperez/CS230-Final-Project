@@ -1,0 +1,10 @@
+which,seed,frac,fit_on,n_fit,slope,intercept
+ctx4k,0,0.01,train subset (exact),1255,1.2469750120306144,-0.4808781745970525
+ctx4k,0,0.1,train subset (exact),12557,1.1839370660361725,-0.3977031601250252
+ctx4k,0,1.0,train 10% subset (approximation of the full training set),12557,1.1839370660361725,-0.3977031601250252
+ctx4k,1,0.01,train subset (exact),1255,1.3186049819655892,-0.4429796594349309
+ctx4k,1,0.1,train subset (exact),12557,1.2569878334385536,-0.3665542980079267
+ctx4k,1,1.0,train 10% subset (approximation of the full training set),12557,1.2569878334385536,-0.3665542980079267
+ctx4k,2,0.01,train subset (exact),1255,1.551568689020794,-0.7531722829243224
+ctx4k,2,0.1,train subset (exact),12557,1.4983673388820569,-0.6792850687019806
+ctx4k,2,1.0,train 10% subset (approximation of the full training set),12557,1.4983673388820569,-0.6792850687019806
