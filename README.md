@@ -86,7 +86,7 @@ The analysis scripts are in `scripts/`. Run them from the repository root with
 
 | Script | Output | Used in the report for |
 |---|---|---|
-| `t01_baselines.py` | `results/t01_baselines.csv`, `results/t01_preds/` | 6-mer ridge (Table 1) and simple baselines (Appendix A.2) |
+| `t01_baselines.py` | `results/t01_baselines.csv`, `results/t01_preds/` | 6-mer ridge (Table 1) and simple baselines (Section 5.1) |
 | `t02_parent_heads.py` | the parent's predictions for all 13 cell types, checked against the saved copy | Figure 3 |
 | `t03_summary.py` | `results/t03_runs.csv`, `t03_paired.txt`, `t03_donor.csv` | Setting A (Table 1, Figure 1); donor hold-out (Appendix A.5) |
 | `t04_checks.py` | `results/t04_checks.json` | sample counts and label reliability (Section 3); size of the HSC − MPP signal (Section 5.4) |
@@ -96,6 +96,7 @@ The analysis scripts are in `scripts/`. Run them from the repository root with
 | `t10_bootstrap.py` | `results/t10_bootstrap.csv` | block bootstrap for Setting A; `g5_bootstrap.py` checks its Setting A rows against it |
 | `t11_affine_parent.py` | `results/t11_affine_parent.csv` | recalibrated parent fitted on validation peaks (Setting D, Table 2) |
 | `g5_bootstrap.py` | `results/g5_bootstrap_v2.csv` | paired comparisons and their labels: real, no measurable difference, inconclusive (Table 1 and the text) |
+| `g5b_adapted_vs_ridge.py` | `results/g5b_adapted_vs_ridge.csv` | the probe, (d) and (b) against the ridge at 100% labels (Section 5.4, Appendix A.2) |
 | `g6_val_mirror.py` | `results/g6_val_mirror_v2.csv` | the same comparisons on validation (Table 2) |
 | `g13_analysis.py` | `results/g13_*`, `report/generated/table3_replication.tex`, `macros_g13.tex` | CMP → GMP replication (Section 5.2, Table 4) |
 | `g13r_recal.py` | `results/g13r_*`, `report/generated/table_g13r.tex`, `macros_g13r.tex` | recalibration control for CMP → GMP (Table 5) |

@@ -5,7 +5,7 @@ Run (project root):
 
 Inputs (project-relative):
   results/: g5_bootstrap_v2.csv, g6_val_mirror_v2.csv, t03_runs.csv, t09_base27.csv, t09_dres1k.csv, t09_ctx4k.csv,
-    t01_baselines.csv, t11_affine_parent.csv, d_recal_labelmatched.csv, c1_calibration.csv, c2_epoch_selection.csv,
+    g5b_adapted_vs_ridge.csv, t01_baselines.csv, t11_affine_parent.csv, d_recal_labelmatched.csv, c1_calibration.csv, c2_epoch_selection.csv,
     t03_donor.csv, t04_checks.json, t07_error_bins.csv (A), t07_error_bins_dres1k.csv (C)
   $EXP_ROOT/data/ (peak table via xp.D(); parentMPP_ctx4k_s{0,1,2}.npz for the recalibrated parent of Setting D)
   Run directories (metrics.json) named in the 'run' column of t03_runs.csv / t09_*.csv, resolved by xp.res (under $MS1_ROOT/runs or $EXP_ROOT/runs);
@@ -185,6 +185,19 @@ add("nValNoiseTestReal", str(int(((G.seed_rule_val != "real") & (G.seed_rule == 
 add("nLabelReal", str(int((G.label == "real").sum())), "g5_bootstrap_v2.csv label == real")
 add("nLabelNMD", str(int((G.label == "no measurable difference").sum())), "g5_bootstrap_v2.csv label == no measurable difference")
 add("nLabelInconclusive", str(int((G.label == "inconclusive").sum())), "g5_bootstrap_v2.csv label == inconclusive")
+# extra check, not one of the 137 comparisons: the adapted models against the ridge at 100% (g5b_adapted_vs_ridge.py)
+GR = csv("g5b_adapted_vs_ridge.csv")
+RSTEM = {"linear probe - 6-mer ridge": "ProbeRidge", "(d) residual - 6-mer ridge": "DresRidge", "(b) fine-tune - 6-mer ridge": "FtRidge"}
+for i, g in GR.iterrows():
+    base = f"gap{RSTEM[g.comparison]}{g.setting}{FRN[g.frac]}"; dc = dec_for(g.mean_diff)
+    row = f"g5b_adapted_vs_ridge.csv row {i + 2} ({g.setting}, frac {g.frac:g}, '{g.comparison}'; first minus second)"
+    add(base, sg(g.mean_diff, dc), row + " mean_diff")
+    add(base + "Lo", sg(g.si_lo, dc), row + " si_lo (95% seed-inclusive interval)")
+    add(base + "Hi", sg(g.si_hi, dc), row + " si_hi")
+    add(base + "Label", g.label, row + " label")
+    add(base + "Agree", "yes" if bool(g.agree) else "no", row + " agree (seed rule on validation equals seed rule on test)")
+add("nAdaptRidgeReal", str(int((GR.label == "real").sum())), "g5b_adapted_vs_ridge.csv label == real")
+add("nAdaptRidge", str(len(GR)), "g5b_adapted_vs_ridge.csv rows")
 tcrit = 2 * math.sqrt(3.0)
 add("seedRulePval", fm(2 * (1 - stats.t.cdf(tcrit, 2)), 3), "two-sided t-test p for |mean| = 2 sd, n = 3 (df 2): 2*(1 - t_cdf(2*sqrt(3), 2))")
 adapt = G[G.comparison.isin(["linear probe - zero-shot parent", "(d) residual - zero-shot parent", "(b) fine-tune - zero-shot parent"]) & G.setting.isin(list("ABC"))].sd_diff.values * 3

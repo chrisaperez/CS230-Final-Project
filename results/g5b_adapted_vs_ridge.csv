@@ -1,0 +1,12 @@
+setting,frac,comparison,n_seeds,mean_diff,sd_diff,seed_signs,seed_rule,si_lo,si_hi,label,mean_diff_val,seed_rule_val,agree
+A,1.0,linear probe - 6-mer ridge,3,0.02796,0.00802,3/3 pos,real,0.012772,0.043149,real,0.02652,real,True
+A,1.0,(d) residual - 6-mer ridge,3,0.022239,0.007961,3/3 pos,real,0.007207,0.037271,real,0.020169,real,True
+A,1.0,(b) fine-tune - 6-mer ridge,3,0.027214,0.00817,3/3 pos,real,0.011762,0.042667,real,0.027451,real,True
+B,1.0,linear probe - 6-mer ridge,3,0.008072,0.011327,3/3 pos,noise,-0.01501,0.031155,inconclusive,0.007737,noise,True
+B,1.0,(d) residual - 6-mer ridge,3,0.004819,0.013923,2/3 neg,noise,-0.025009,0.034646,inconclusive,0.003714,noise,True
+B,1.0,(b) fine-tune - 6-mer ridge,3,0.002565,0.005004,2/3 pos,noise,-0.006989,0.012119,inconclusive,0.003283,noise,True
+C,1.0,linear probe - 6-mer ridge,3,0.001504,0.002766,2/3 pos,noise,-0.005659,0.008667,no measurable difference,-0.00452,noise,True
+C,1.0,(d) residual - 6-mer ridge,3,-0.001194,0.006559,2/3 neg,noise,-0.013393,0.011005,inconclusive,-0.007871,noise,True
+C,1.0,(b) fine-tune - 6-mer ridge,3,0.000563,0.002475,2/3 pos,noise,-0.006364,0.007489,no measurable difference,-0.005354,noise,True
+D,1.0,(d) residual - 6-mer ridge,3,0.000335,0.002297,2/3 neg,noise,-0.007694,0.008365,no measurable difference,0.003612,noise,True
+D,1.0,(b) fine-tune - 6-mer ridge,3,-0.018449,0.000769,3/3 neg,real,-0.026225,-0.010673,real,-0.015827,real,True
